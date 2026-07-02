@@ -3,6 +3,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.wearecapa.es"),
   title: "WEARECAPA | Desarrollo web, SaaS y producto digital en Madrid",
   description:
     "Consultoría de producto digital en Madrid. Desarrollamos webs, SaaS, dashboards a medida e integraciones con IA para empresas que necesitan producto real, no solo una web bonita.",
