@@ -4,6 +4,7 @@ import { useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Lenis from "lenis";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -23,6 +24,19 @@ export function AnimatedMain({ children }: AnimatedMainProps) {
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+          const lenis = new Lenis({
+            duration: 1.1,
+            anchors: { offset: -24 },
+          });
+
+          lenis.on("scroll", ScrollTrigger.update);
+
+          const tick = (time: number) => {
+            lenis.raf(time * 1000);
+          };
+          gsap.ticker.add(tick);
+          gsap.ticker.lagSmoothing(0);
+
           gsap.from(".nav", {
             y: -18,
             autoAlpha: 0,
@@ -190,6 +204,11 @@ export function AnimatedMain({ children }: AnimatedMainProps) {
               });
             },
           });
+
+          return () => {
+            gsap.ticker.remove(tick);
+            lenis.destroy();
+          };
       }, mainRef);
 
       return () => mm.revert();
