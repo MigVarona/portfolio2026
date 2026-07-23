@@ -528,12 +528,6 @@ footer {
   background: #faf7f2;
 }
 
-.project-green .project-visual img {
-  object-fit: contain;
-  padding: 52px;
-}
-
-
 .project-ink .project-links a {
   color: rgba(255, 255, 255, 0.75);
 }
@@ -1224,10 +1218,6 @@ button.button:disabled {
 
   .project {
     padding: 22px;
-  }
-
-  .project-green .project-visual img {
-    padding: 26px;
   }
 
   .about-copy p {
