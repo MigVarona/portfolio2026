@@ -1,8 +1,9 @@
+import Image from "next/image";
+
 import { AnimatedMain } from "@/components/animated-main";
 import { ContactForm } from "@/components/contact-form";
 import { MagneticButton } from "@/components/magnetic-button";
 import { TrackedLink } from "@/components/tracked-link";
-import Image from "next/image";
 
 const projects = [
   {
@@ -20,7 +21,6 @@ const projects = [
       { label: "bookarta.es", href: "https://bookarta.es" },
       { label: "bookarta.eu", href: "https://bookarta.eu" },
     ],
-    tone: "green",
   },
   {
     number: "02",
@@ -34,7 +34,6 @@ const projects = [
     tags: ["Editorial", "Contenido", "Escalable"],
     image: "/images/renew-habits/renew4.png",
     links: [{ label: "renew-habits.com", href: "https://www.renew-habits.com/" }],
-    tone: "blue",
   },
   {
     number: "03",
@@ -48,7 +47,6 @@ const projects = [
     tags: ["Producto", "Comunidad", "Responsive"],
     image: "/images/ChatGPT Image 29 jul 2026, 17_26_47.png",
     links: [{ label: "holaflare.xyz", href: "https://www.holaflare.xyz/" }],
-    tone: "flare",
   },
   {
     number: "04",
@@ -57,17 +55,11 @@ const projects = [
     summary:
       "Plataforma para premios audiovisuales con inscripciones públicas, dashboard de revisión y portal de votación para socios.",
     decision:
-      "El reto: tres roles distintos —público general, equipo de revisión y socios votantes— con accesos separados y flujos independientes, todo en un solo sistema sin duplicar complejidad técnica.",
+      "Tres roles distintos —público general, equipo de revisión y socios votantes— con accesos separados y flujos independientes dentro de un único sistema.",
     stack: "Next.js · Supabase · TypeScript",
     tags: ["Institucional", "Votaciones", "Admin"],
     image: "/images/amae/amae4.png",
-    links: [
-      {
-        label: "premiosamae.com",
-        href: "https://www.premiosamae.com",
-      },
-    ],
-    tone: "clay",
+    links: [{ label: "premiosamae.com", href: "https://www.premiosamae.com" }],
   },
   {
     number: "05",
@@ -81,7 +73,6 @@ const projects = [
     tags: ["Portfolio", "Visual", "Cinemático"],
     image: "/images/crisgova/crisgova.png",
     links: [{ label: "crisgova.org", href: "https://www.crisgova.org/" }],
-    tone: "ink",
   },
 ];
 
@@ -92,9 +83,9 @@ const services = [
     description:
       "Para ordenar la presencia digital de una marca, explicar mejor lo que vende y convertir visitas en conversaciones útiles.",
     outcomes: [
-      "Narrativa, estructura y direccion visual",
+      "Narrativa, estructura y dirección visual",
       "Web responsive con rendimiento cuidado",
-      "Formularios, analítica, CMS o integraciones básicas",
+      "Formularios, analítica, CMS o integraciones",
     ],
     fit: "Cuando necesitas una web que trabaje mejor para el negocio, no solo una página bonita.",
   },
@@ -112,9 +103,9 @@ const services = [
   },
   {
     number: "03",
-    name: "Integracion a medida",
+    name: "Integración a medida",
     description:
-      "Para mejorar un sistema que ya existe: conectar herramientas, automatizar partes repetitivas o incorporar IA donde tenga sentido.",
+      "Para mejorar un sistema existente: conectar herramientas, automatizar tareas o incorporar IA donde tenga sentido.",
     outcomes: [
       "Análisis del sistema actual",
       "Alcance acotado y plan de implementación",
@@ -124,281 +115,307 @@ const services = [
   },
 ];
 
-const processSteps = [
-  {
-    number: "01",
-    title: "Contexto",
-    description:
-      "Entendemos qué quieres resolver, para quién, qué existe ya y qué restricciones reales hay alrededor del proyecto.",
-  },
-  {
-    number: "02",
-    title: "Alcance",
-    description:
-      "Aterrizamos prioridades, entregables, fases y presupuesto antes de empezar. Si algo no aporta, se queda fuera.",
-  },
-  {
-    number: "03",
-    title: "Construcción",
-    description:
-      "Diseñamos y desarrollamos con revisiones sobre producto real, manteniendo el foco en decisiones de negocio y experiencia de usuario.",
-  },
-  {
-    number: "04",
-    title: "Salida",
-    description:
-      "Dejamos el producto desplegado, medible y preparado para evolucionar: dominio, entornos, documentación y soporte inicial.",
-  },
-];
-
 const heroPrinciples = [
-  { value: "Real", label: "producción, clientes, métricas que importan" },
-  { value: "Preciso", label: "decidimos qué construir y qué dejar fuera" },
-  { value: "Completo", label: "diseño, código y lanzamiento en un equipo" },
+  { value: "Real", label: "producción, clientes y métricas" },
+  { value: "Preciso", label: "foco en lo que aporta valor" },
+  { value: "Completo", label: "diseño, código y lanzamiento" },
 ];
 
 const stack = [
-  ["Frontend", "Next.js · React · TypeScript · Tailwind CSS · HTML5/CSS3 · Figma"],
-  ["Backend", "Node.js · Express · Supabase · PostgreSQL · MongoDB · RESTful APIs · SSR"],
-  ["Cloud", "Vercel · Docker · AWS · Railway · Git · GitHub Actions · SonarQube"],
+  ["Frontend", "Next.js · React · TypeScript · Tailwind CSS · Figma"],
+  ["Backend", "Node.js · Supabase · PostgreSQL · MongoDB · REST APIs"],
+  ["Cloud", "Vercel · Docker · AWS · Railway · GitHub Actions"],
   ["Integraciones", "OpenAI · Stripe · Resend · Claude AI · Groq"],
 ];
 
 export default function Home() {
   return (
     <AnimatedMain>
-      <header className="nav">
-        <a className="brand" href="#top" aria-label="Inicio">
-          <img src="/images/logos/wearecapa_header.svg" alt="WEARECAPA" height="26" />
+      <a className="skip-link" href="#main-content">
+        Saltar al contenido
+      </a>
+
+      <header className="nav shell">
+        <a className="brand" href="#top" aria-label="WEARECAPA, volver al inicio">
+          <Image
+            src="/images/logos/wearecapa_header.svg"
+            alt="WEARECAPA"
+            width={156}
+            height={29}
+            unoptimized
+          />
         </a>
-        <nav aria-label="Principal">
+
+        <nav aria-label="Navegación principal">
           <a href="#work">Proyectos</a>
-          <a href="#services">Servicios</a>
+          <a className="nav-secondary" href="#services">Servicios</a>
           <a href="#contacto">Contacto</a>
         </nav>
+
+        <MagneticButton
+          className="nav-cta"
+          href="#contacto"
+          gaEvent="cta_click"
+          gaParams={{ location: "nav" }}
+        >
+          Hablemos <span aria-hidden="true">↗</span>
+        </MagneticButton>
       </header>
 
-      <section className="hero" id="top">
-        <div className="hero-copy">
-          <p className="eyebrow">Madrid · Web · SaaS · Dashboards · IA</p>
-          <h1>Desarrollo de webs, SaaS y producto digital.</h1>
-          <p className="lead">
-            Construimos webs, SaaS, dashboards e integraciones con IA que resuelven
-            problemas reales de negocio. Estrategia, diseño y desarrollo en un solo
-            equipo, desde la primera conversación hasta el lanzamiento.
-          </p>
-          <div className="actions">
-            <MagneticButton className="button primary" href="#work" gaEvent="ver_proyectos" gaParams={{ location: "hero" }}>
-              Ver proyectos
-              <span aria-hidden="true">-&gt;</span>
-            </MagneticButton>
-            <MagneticButton className="button secondary" href="#contacto" gaEvent="cta_click" gaParams={{ location: "hero" }}>
-              Solicitar presupuesto
-            </MagneticButton>
-          </div>
+      <main id="main-content">
+        <section className="hero shell" id="top">
+        <div className="hero-meta">
+          <p>Estudio independiente de producto digital</p>
+          <p>Madrid / Trabajamos en remoto</p>
         </div>
 
-        <aside className="hero-panel" aria-label="Resumen">
-          <div className="hero-statement">
-            <p className="panel-kicker">Pensado para verse bien. Construido para funcionar.</p>
-            <p>
-              Diseñamos y desarrollamos productos digitales que combinan estética,
-              estrategia y tecnología: webs, plataformas, sistemas internos y
-              herramientas a medida.
+        <div className="hero-copy">
+          <p className="eyebrow">Diseño + desarrollo full-stack</p>
+          <h1>
+            Desarrollo de webs,
+            <span>SaaS y producto digital.</span>
+          </h1>
+        </div>
+
+        <div className="hero-bottom">
+          <div className="hero-intro">
+            <p className="lead">
+              Construimos productos digitales que resuelven problemas reales de
+              negocio. Estrategia, diseño y desarrollo en un equipo pequeño,
+              directo y senior.
             </p>
+            <div className="actions">
+              <MagneticButton
+                className="button primary"
+                href="#work"
+                gaEvent="ver_proyectos"
+                gaParams={{ location: "hero" }}
+              >
+                Ver proyectos <span aria-hidden="true">↓</span>
+              </MagneticButton>
+              <MagneticButton
+                className="button secondary"
+                href="#contacto"
+                gaEvent="cta_click"
+                gaParams={{ location: "hero" }}
+              >
+                Cuéntanos tu proyecto <span aria-hidden="true">↗</span>
+              </MagneticButton>
+            </div>
           </div>
 
-          <dl className="hero-principles" aria-label="Forma de trabajo">
-            {heroPrinciples.map((item) => (
-              <div key={item.label}>
+          <dl className="hero-principles" aria-label="Nuestra forma de trabajar">
+            {heroPrinciples.map((item, index) => (
+              <div key={item.value}>
+                <span>0{index + 1}</span>
                 <dt>{item.value}</dt>
                 <dd>{item.label}</dd>
               </div>
             ))}
           </dl>
-        </aside>
-      </section>
+        </div>
+        </section>
 
-      <section className="work" id="work">
+        <section className="work shell" id="work">
         <div className="section-heading">
-          <p className="eyebrow">Casos de producto</p>
+          <div>
+            <p className="section-index">01 / Trabajo seleccionado</p>
+            <span>{projects.length.toString().padStart(2, "0")} proyectos</span>
+          </div>
           <h2>Productos digitales llevados a producción.</h2>
           <p>
-            SaaS, plataformas editoriales, sistemas institucionales y portfolios
-            construidos con foco en negocio, experiencia de usuario y desarrollo
-            full-stack.
+            Del concepto al lanzamiento. Una selección de SaaS, plataformas,
+            sistemas y experiencias digitales construidas con foco en negocio.
           </p>
         </div>
 
         <div className="project-list">
           {projects.map((project) => {
             const primaryLink = project.links[0];
-            const projectImage = (
-              <div className="project-image">
-                <Image
-                  src={project.image}
-                  alt={`${project.name}: vista del producto en web y móvil`}
-                  fill
-                  sizes="(max-width: 760px) calc(100vw - 64px), (max-width: 1050px) 48vw, 610px"
-                  unoptimized
-                />
-              </div>
-            );
 
             return (
-              <article className={`project project-${project.tone}`} key={project.name}>
-                <div className="project-copy">
-                  <span>{project.number}</span>
-                  <h3>{project.name}</h3>
-                  <p className="project-type">{project.type}</p>
-                  <p>{project.summary}</p>
-                  <strong>{project.decision}</strong>
-                  <div className="project-links">
-                    {project.links.map((link) => (
-                      <TrackedLink href={link.href} key={link.href} target="_blank" rel="noreferrer" gaEvent="project_click" gaParams={{ project: project.name, label: link.label }}>
-                        {link.label} <span aria-hidden="true">↗</span>
-                      </TrackedLink>
+              <article className="project" key={project.name}>
+                <header className="project-header">
+                  <span>Proyecto / {project.number}</span>
+                  <div className="project-tags" aria-label="Categorías">
+                    {project.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
                     ))}
                   </div>
-                </div>
-                {primaryLink ? (
+                </header>
+
+                <div className="project-layout">
+                  <div className="project-copy">
+                    <p className="project-type">{project.type}</p>
+                    <h3>{project.name}</h3>
+                    <p className="project-summary">{project.summary}</p>
+                    <p className="project-decision">{project.decision}</p>
+
+                    <div className="project-meta">
+                      <p>{project.stack}</p>
+                      <div className="project-links">
+                        {project.links.map((link) => (
+                          <TrackedLink
+                            href={link.href}
+                            key={link.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            gaEvent="project_click"
+                            gaParams={{ project: project.name, label: link.label }}
+                          >
+                            {link.label} <span aria-hidden="true">↗</span>
+                          </TrackedLink>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
                   <TrackedLink
                     href={primaryLink.href}
                     className="project-visual"
                     target="_blank"
                     rel="noreferrer"
+                    aria-label={`Visitar ${project.name}; se abre en una pestaña nueva`}
                     gaEvent="project_image_click"
                     gaParams={{ project: project.name, label: primaryLink.label }}
                   >
-                    {projectImage}
+                    <Image
+                      src={project.image}
+                      alt={`${project.name}: vista del producto en web y móvil`}
+                      fill
+                      sizes="(max-width: 900px) calc(100vw - 48px), 62vw"
+                      unoptimized
+                    />
+                    <span className="project-visual-link" aria-hidden="true">
+                      Ver proyecto <strong>↗</strong>
+                    </span>
                   </TrackedLink>
-                ) : (
-                  <div className="project-visual project-visual-static">
-                    {projectImage}
-                  </div>
-                )}
+                </div>
               </article>
             );
           })}
         </div>
-      </section>
+        </section>
 
-      <section className="services-section" id="services">
-        <div className="section-heading">
-          <p className="eyebrow">Formas de trabajo</p>
-          <h2>El tipo de ayuda depende del problema.</h2>
+        <section className="services-section shell" id="services">
+        <div className="section-heading compact">
+          <div>
+            <p className="section-index">02 / Capacidades</p>
+            <span>De la idea al producto</span>
+          </div>
+          <h2>La tecnología al servicio del problema.</h2>
           <p>
-            No todo necesita el mismo proceso ni el mismo nivel de producto. Primero
-            entendemos el contexto; después definimos una propuesta proporcionada al
-            objetivo, al equipo y al momento del negocio.
+            Primero entendemos el contexto. Después definimos una propuesta
+            proporcionada al objetivo, al equipo y al momento del negocio.
           </p>
         </div>
+
         <div className="services-list">
           {services.map((service) => (
             <article className="service-row" key={service.number}>
-              <div className="service-main">
-                <span className="service-number">{service.number}</span>
-                <h3 className="service-name">{service.name}</h3>
-                <p className="service-desc">{service.description}</p>
-              </div>
-              <div className="service-detail">
-                <ul className="service-outcomes">
-                  {service.outcomes.map((outcome) => (
-                    <li key={outcome}>{outcome}</li>
-                  ))}
-                </ul>
-                <p className="service-fit">{service.fit}</p>
-                <TrackedLink href="#contacto" className="service-cta" gaEvent="cta_click" gaParams={{ location: "servicios", service: service.name }}>
-                  Hablar del proyecto <span aria-hidden="true">→</span>
-                </TrackedLink>
-              </div>
+              <span className="service-number">{service.number}</span>
+              <h3 className="service-name">{service.name}</h3>
+              <p className="service-desc">{service.description}</p>
+              <ul className="service-outcomes">
+                {service.outcomes.map((outcome) => (
+                  <li key={outcome}>{outcome}</li>
+                ))}
+              </ul>
+              <p className="service-fit">{service.fit}</p>
+              <TrackedLink
+                href="#contacto"
+                className="service-cta"
+                gaEvent="cta_click"
+                gaParams={{ location: "servicios", service: service.name }}
+              >
+                Hablar del proyecto <span aria-hidden="true">↗</span>
+              </TrackedLink>
             </article>
           ))}
         </div>
-      </section>
+        </section>
 
-      <section className="process-section" id="process">
-        <div className="section-heading">
-          <p className="eyebrow">Proceso</p>
-          <h2>Un proceso claro, sin teatralizarlo.</h2>
+        <section className="stack-section shell">
+        <div className="section-heading compact">
+          <div>
+            <p className="section-index">03 / Tecnología</p>
+            <span>Herramientas probadas</span>
+          </div>
+          <h2>Stack moderno. Criterio primero.</h2>
           <p>
-            El objetivo no es correr por correr. Es tomar buenas decisiones pronto,
-            construir con foco y que cada fase deje algo útil para la siguiente.
+            Elegimos la tecnología por su capacidad para resolver, escalar y
+            mantenerse; no por seguir una tendencia.
           </p>
         </div>
-        <div className="process-list">
-          {processSteps.map((step) => (
-            <article className="process-line" key={step.number}>
-              <span className="step-number">{step.number}</span>
-              <h3 className="step-title">{step.title}</h3>
-              <p className="step-desc">{step.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
 
-      <section className="stack-section">
-        <div className="section-heading">
-          <p className="eyebrow">Stack</p>
-          <h2>Tecnología moderna, elegida según el proyecto.</h2>
-          <p>Usamos herramientas actuales para construir productos rápidos, escalables y fáciles de mantener.</p>
-        </div>
         <div className="stack-list">
-          {stack.map(([label, value]) => (
+          {stack.map(([label, value], index) => (
             <div key={label}>
-              <span>{label}</span>
+              <span>0{index + 1}</span>
+              <strong>{label}</strong>
               <p>{value}</p>
             </div>
           ))}
         </div>
-      </section>
+        </section>
+      </main>
 
-      <footer id="contacto">
-        <div className="footer-copy">
-          <div className="footer-logo-wrap">
-            <img src="/images/logos/wearecapa_logo_horizontal_negative.svg" alt="WEARECAPA" className="footer-logo" />
+      <footer className="contact-section" id="contacto">
+        <div className="contact-shell shell">
+          <div className="footer-copy">
+            <p className="section-index">04 / Empecemos</p>
+            <h2>Hablemos de tu próximo proyecto.</h2>
+            <p>
+              Cuéntanos qué quieres resolver. Te responderemos con una lectura
+              honesta del proyecto y un siguiente paso claro.
+            </p>
+
+            <div className="contact-links" aria-label="Contacto directo">
+              <a href="mailto:hola@wearecapa.es">
+                <span>Email</span>
+                <strong>hola@wearecapa.es</strong>
+                <i aria-hidden="true">↗</i>
+              </a>
+              <a href="tel:+34652592293">
+                <span>Teléfono</span>
+                <strong>+34 652 592 293</strong>
+                <i aria-hidden="true">↗</i>
+              </a>
+              <TrackedLink
+                href="https://wa.me/34652592293?text=Hola%2C%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto."
+                target="_blank"
+                rel="noreferrer"
+                gaEvent="whatsapp_click"
+                gaParams={{ location: "footer" }}
+              >
+                <span>WhatsApp</span>
+                <strong>Escríbenos ahora</strong>
+                <i aria-hidden="true">↗</i>
+              </TrackedLink>
+            </div>
           </div>
-          <p className="footer-eyebrow">Listo para empezar</p>
-          <h2>Cuéntanos tu proyecto. Te devolvemos una propuesta clara.</h2>
-          <p>Web, SaaS, dashboard, plataforma o integración a medida. Sin compromiso inicial.</p>
-          <div className="contact-links" aria-label="Contacto directo">
-            <a href="mailto:hola@wearecapa.es">
-              <span>Email</span>
-              <strong>hola@wearecapa.es</strong>
-            </a>
-            <a href="tel:+34652592293">
-              <span>Teléfono</span>
-              <strong>+34 652 592 293</strong>
-            </a>
-            <TrackedLink
-              href="https://wa.me/34652592293?text=Hola%2C%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto."
-              target="_blank"
-              rel="noreferrer"
-              gaEvent="whatsapp_click"
-              gaParams={{ location: "footer" }}
-            >
-              <span>WhatsApp</span>
-              <strong>Escríbenos ahora</strong>
-            </TrackedLink>
-          </div>
+          <ContactForm />
         </div>
-        <ContactForm />
       </footer>
 
       <div className="bottom-footer">
-        <div className="bottom-footer-top">
+        <div className="shell">
           <a className="bottom-footer-brand" href="#top" aria-label="Volver al inicio">
-            <img src="/images/logos/wearecapa_header.svg" alt="WEARECAPA" height="36" />
+            <Image
+              src="/images/logos/wearecapa_header.svg"
+              alt="WEARECAPA"
+              width={156}
+              height={29}
+              unoptimized
+            />
           </a>
-          <span className="bottom-footer-tagline">Digital Product Consultancy</span>
-        </div>
-        <div className="bottom-footer-bottom">
-          <nav aria-label="Footer">
+          <p>Digital Product Studio · Madrid</p>
+          <nav aria-label="Navegación del pie">
             <a href="#work">Proyectos</a>
             <a href="#services">Servicios</a>
             <a href="#contacto">Contacto</a>
           </nav>
-          <p>© 2026 WEARECAPA</p>
+          <span>© 2026 WEARECAPA</span>
         </div>
       </div>
 
@@ -410,7 +427,7 @@ export default function Home() {
         gaEvent="whatsapp_click"
         gaParams={{ location: "fab" }}
       >
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2.05 22l5.3-1.39a9.87 9.87 0 0 0 4.69 1.19h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z" />
         </svg>
         <span className="sr-only">Escríbenos por WhatsApp</span>

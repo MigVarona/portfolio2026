@@ -23,7 +23,7 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 80px",
-          backgroundColor: "#fbf7ee",
+          backgroundColor: "#050505",
           fontFamily: "Inter",
           position: "relative",
         }}
@@ -36,7 +36,7 @@ export default async function Image() {
             width: 520,
             height: 520,
             borderRadius: 520,
-            background: "rgba(199, 239, 71, 0.22)",
+            background: "rgba(199, 239, 71, 0.12)",
             filter: "blur(90px)",
             display: "flex",
           }}
@@ -49,7 +49,7 @@ export default async function Image() {
             width: 460,
             height: 460,
             borderRadius: 460,
-            background: "rgba(26, 56, 92, 0.16)",
+            background: "rgba(255, 255, 255, 0.05)",
             filter: "blur(100px)",
             display: "flex",
           }}
@@ -62,7 +62,7 @@ export default async function Image() {
             gap: 14,
             fontSize: 24,
             letterSpacing: 6,
-            color: "#5d605e",
+            color: "#a1a1aa",
           }}
         >
           <div
@@ -71,7 +71,7 @@ export default async function Image() {
               height: 14,
               borderRadius: 14,
               backgroundColor: "#c7ef47",
-              border: "2px solid #0e0f10",
+              border: "2px solid #f4f4f5",
               display: "flex",
             }}
           />
@@ -90,7 +90,7 @@ export default async function Image() {
               style={{
                 fontWeight: 300,
                 letterSpacing: 18,
-                color: "#2c3035",
+                color: "#8d8d94",
               }}
             >
               WEARE
@@ -99,7 +99,7 @@ export default async function Image() {
               style={{
                 fontWeight: 700,
                 letterSpacing: 7,
-                color: "#0b0d10",
+                color: "#f4f4f5",
               }}
             >
               CAPA
@@ -110,10 +110,10 @@ export default async function Image() {
               display: "flex",
               fontSize: 36,
               fontWeight: 300,
-              color: "#0e0f10",
+              color: "#f4f4f5",
             }}
           >
-            Desarrollo de webs, SaaS y producto digital. Sin rodeos.
+            Desarrollo de webs, SaaS y producto digital.
           </div>
         </div>
 
@@ -129,7 +129,7 @@ export default async function Image() {
               display: "flex",
               fontSize: 26,
               fontWeight: 700,
-              color: "#0e0f10",
+              color: "#f4f4f5",
             }}
           >
             wearecapa.es

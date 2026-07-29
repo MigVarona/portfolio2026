@@ -28,7 +28,15 @@ export function ContactForm() {
 
   useEffect(() => {
     if (submitState === "success" && successRef.current) {
-      successRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      successRef.current.focus({ preventScroll: true });
+      successRef.current.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "center",
+      });
     }
   }, [submitState]);
 
@@ -74,7 +82,7 @@ export function ContactForm() {
 
   if (submitState === "success") {
     return (
-      <div className="form-success" role="status" ref={successRef}>
+      <div className="form-success" role="status" ref={successRef} tabIndex={-1}>
         <div className="form-success-check">
           <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <circle cx="32" cy="32" r="30" stroke="var(--acid)" strokeWidth="2.5" className="check-circle" />

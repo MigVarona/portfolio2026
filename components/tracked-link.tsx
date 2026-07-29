@@ -10,6 +10,7 @@ type TrackedLinkProps = {
   className?: string;
   target?: string;
   rel?: string;
+  "aria-label"?: string;
   children: ReactNode;
 };
 
@@ -21,9 +22,11 @@ export function TrackedLink({
   target,
   rel,
   children,
+  ...anchorProps
 }: TrackedLinkProps) {
   return (
     <a
+      {...anchorProps}
       href={href}
       className={className}
       target={target}
