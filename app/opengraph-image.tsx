@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 export const alt =
-  "WEARECAPA — Desarrollo web, SaaS y producto digital en Madrid";
+  "WEARECAPA — Desarrollo web, apps, SaaS y producto digital";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -75,7 +75,7 @@ export default async function Image() {
               display: "flex",
             }}
           />
-          MADRID · WEB · SAAS · DASHBOARDS · IA
+          WEB · APPS · SAAS · DASHBOARDS · IA
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
@@ -113,7 +113,7 @@ export default async function Image() {
               color: "#f4f4f5",
             }}
           >
-            Desarrollo de webs, SaaS y producto digital.
+            Desarrollo de webs, apps, SaaS y producto digital.
           </div>
         </div>
 

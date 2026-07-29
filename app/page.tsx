@@ -166,13 +166,13 @@ export default function Home() {
         <section className="hero shell" id="top">
         <div className="hero-meta">
           <p>Estudio independiente de producto digital</p>
-          <p>Madrid / Trabajamos en remoto</p>
+          <p>De estrategia a producto en producción</p>
         </div>
 
         <div className="hero-copy">
           <p className="eyebrow">Diseño + desarrollo full-stack</p>
           <h1>
-            Desarrollo de webs,
+            Desarrollo de webs, apps,
             <span>SaaS y producto digital.</span>
           </h1>
         </div>
@@ -182,7 +182,7 @@ export default function Home() {
             <p className="lead">
               Construimos productos digitales que resuelven problemas reales de
               negocio. Estrategia, diseño y desarrollo en un equipo pequeño,
-              directo y senior.
+              directo y cercano.
             </p>
             <div className="actions">
               <MagneticButton
@@ -322,14 +322,6 @@ export default function Home() {
                 ))}
               </ul>
               <p className="service-fit">{service.fit}</p>
-              <TrackedLink
-                href="#contacto"
-                className="service-cta"
-                gaEvent="cta_click"
-                gaParams={{ location: "servicios", service: service.name }}
-              >
-                Hablar del proyecto <span aria-hidden="true">↗</span>
-              </TrackedLink>
             </article>
           ))}
         </div>
@@ -409,7 +401,7 @@ export default function Home() {
               unoptimized
             />
           </a>
-          <p>Digital Product Studio · Madrid</p>
+          <p>Digital Product Studio · Producto, web e IA</p>
           <nav aria-label="Navegación del pie">
             <a href="#work">Proyectos</a>
             <a href="#services">Servicios</a>
