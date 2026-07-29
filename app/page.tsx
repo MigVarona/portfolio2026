@@ -2,6 +2,7 @@ import { AnimatedMain } from "@/components/animated-main";
 import { ContactForm } from "@/components/contact-form";
 import { MagneticButton } from "@/components/magnetic-button";
 import { TrackedLink } from "@/components/tracked-link";
+import Image from "next/image";
 
 const projects = [
   {
@@ -37,6 +38,20 @@ const projects = [
   },
   {
     number: "03",
+    name: "FLARE",
+    type: "Web app / organización de grupos",
+    summary:
+      "Un espacio para organizar cualquier grupo. Centraliza mensajes, avisos, fotos y recordatorios para equipos de trabajo, proyectos, estudios, asociaciones y comunidades.",
+    decision:
+      "Una experiencia compartida, clara y accesible desde web y móvil, diseñada para que la información importante del grupo no se pierda entre distintas herramientas.",
+    stack: "Web · App · Diseño de producto",
+    tags: ["Producto", "Comunidad", "Responsive"],
+    image: "/images/ChatGPT Image 29 jul 2026, 17_26_47.png",
+    links: [{ label: "holaflare.xyz", href: "https://www.holaflare.xyz/" }],
+    tone: "flare",
+  },
+  {
+    number: "04",
     name: "II Premios AMAE",
     type: "Plataforma institucional / sistema de premios",
     summary:
@@ -55,7 +70,7 @@ const projects = [
     tone: "clay",
   },
   {
-    number: "04",
+    number: "05",
     name: "Cristina Gómez",
     type: "Portfolio creativo",
     summary:
@@ -166,7 +181,7 @@ export default function Home() {
       <section className="hero" id="top">
         <div className="hero-copy">
           <p className="eyebrow">Madrid · Web · SaaS · Dashboards · IA</p>
-          <h1>Desarrollo de webs, SaaS y producto digital. Sin rodeos.</h1>
+          <h1>Desarrollo de webs, SaaS y producto digital.</h1>
           <p className="lead">
             Construimos webs, SaaS, dashboards e integraciones con IA que resuelven
             problemas reales de negocio. Estrategia, diseño y desarrollo en un solo
@@ -218,6 +233,17 @@ export default function Home() {
         <div className="project-list">
           {projects.map((project) => {
             const primaryLink = project.links[0];
+            const projectImage = (
+              <div className="project-image">
+                <Image
+                  src={project.image}
+                  alt={`${project.name}: vista del producto en web y móvil`}
+                  fill
+                  sizes="(max-width: 760px) calc(100vw - 64px), (max-width: 1050px) 48vw, 610px"
+                  unoptimized
+                />
+              </div>
+            );
 
             return (
               <article className={`project project-${project.tone}`} key={project.name}>
@@ -235,16 +261,22 @@ export default function Home() {
                     ))}
                   </div>
                 </div>
-                <TrackedLink
-                  href={primaryLink.href}
-                  className="project-visual"
-                  target="_blank"
-                  rel="noreferrer"
-                  gaEvent="project_image_click"
-                  gaParams={{ project: project.name, label: primaryLink.label }}
-                >
-                  <img src={project.image} alt="" />
-                </TrackedLink>
+                {primaryLink ? (
+                  <TrackedLink
+                    href={primaryLink.href}
+                    className="project-visual"
+                    target="_blank"
+                    rel="noreferrer"
+                    gaEvent="project_image_click"
+                    gaParams={{ project: project.name, label: primaryLink.label }}
+                  >
+                    {projectImage}
+                  </TrackedLink>
+                ) : (
+                  <div className="project-visual project-visual-static">
+                    {projectImage}
+                  </div>
+                )}
               </article>
             );
           })}

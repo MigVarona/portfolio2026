@@ -389,6 +389,41 @@ footer {
   color: var(--acid);
 }
 
+.project-flare {
+  background:
+    radial-gradient(circle at 0 20%, rgba(238, 33, 105, 0.2), transparent 32%),
+    radial-gradient(circle at 100% 80%, rgba(28, 161, 255, 0.2), transparent 34%),
+    linear-gradient(145deg, #0b0710, #07111e);
+  color: var(--white);
+}
+
+.project-flare::before {
+  display: none;
+}
+
+.project-flare .project-type,
+.project-flare .project-copy p,
+.project-flare .project-stack {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.project-flare .project-copy span {
+  color: #33baff;
+}
+
+.project-flare .project-copy strong {
+  color: #ff4f91;
+}
+
+.project-flare .project-links a {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.project-flare .project-links a:hover,
+.project-flare .project-links a:focus-visible {
+  color: #33baff;
+}
+
 .project-copy {
   display: grid;
   align-content: start;
@@ -489,6 +524,7 @@ footer {
 }
 
 .project-visual {
+  position: relative;
   display: block;
   aspect-ratio: 1.45;
   border: 1px solid rgba(14, 15, 16, 0.08);
@@ -500,6 +536,15 @@ footer {
     border-color 0.25s ease,
     box-shadow 0.25s ease,
     transform 0.25s ease;
+}
+
+.project-image {
+  position: absolute;
+  inset: 0;
+}
+
+.project-visual-static {
+  cursor: default;
 }
 
 .project-visual:hover,
@@ -524,8 +569,23 @@ footer {
   transform: scale(1.015);
 }
 
+.project-visual-static:hover {
+  border-color: rgba(14, 15, 16, 0.08);
+  box-shadow: none;
+  transform: none;
+}
+
+.project-visual-static:hover img {
+  transform: none;
+}
+
 .project-green .project-visual {
   background: #faf7f2;
+}
+
+.project-flare .project-visual {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #050711;
 }
 
 .project-ink .project-links a {
