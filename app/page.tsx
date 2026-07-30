@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { AnimatedMain } from "@/components/animated-main";
 import { ContactForm } from "@/components/contact-form";
+import { HeroLivingField } from "@/components/hero-living-field";
 import { MagneticButton } from "@/components/magnetic-button";
 import { TrackedLink } from "@/components/tracked-link";
 
@@ -33,6 +34,7 @@ const projects = [
     stack: "Next.js 15 · MongoDB · TypeScript · shadcn/ui · Tailwind",
     tags: ["Editorial", "Contenido", "Escalable"],
     image: "/images/renew-habits/renew4.png",
+    caseStudy: "/proyectos/renew",
     links: [{ label: "renew-habits.com", href: "https://www.renew-habits.com/" }],
   },
   {
@@ -164,6 +166,8 @@ export default function Home() {
 
       <main id="main-content">
         <section className="hero shell" id="top">
+        <HeroLivingField />
+
         <div className="hero-meta">
           <p>Estudio independiente de producto digital</p>
           <p>De estrategia a producto en producción</p>
@@ -171,9 +175,19 @@ export default function Home() {
 
         <div className="hero-copy">
           <p className="eyebrow">Diseño + desarrollo full-stack</p>
-          <h1>
-            Desarrollo de webs, apps,
-            <span>SaaS y producto digital.</span>
+          <h1 aria-label="Desarrollo de webs, apps, SaaS y producto digital.">
+            <span className="hero-line">
+              <span>Desarrollo de</span>
+            </span>
+            <span className="hero-line">
+              <span>webs, apps,</span>
+            </span>
+            <span className="hero-line hero-line-muted">
+              <span>SaaS y</span>
+            </span>
+            <span className="hero-line hero-line-muted">
+              <span>producto digital.</span>
+            </span>
           </h1>
         </div>
 
@@ -207,7 +221,9 @@ export default function Home() {
           <dl className="hero-principles" aria-label="Nuestra forma de trabajar">
             {heroPrinciples.map((item, index) => (
               <div key={item.value}>
-                <span>0{index + 1}</span>
+                <span data-count={index + 1} data-count-pad="2">
+                  0{index + 1}
+                </span>
                 <dt>{item.value}</dt>
                 <dd>{item.label}</dd>
               </div>
@@ -217,10 +233,20 @@ export default function Home() {
         </section>
 
         <section className="work shell" id="work">
+        <div className="section-seam" aria-hidden="true">
+          <span className="section-seam__line" />
+          <i className="section-seam__node" />
+        </div>
+
         <div className="section-heading">
           <div>
             <p className="section-index">01 / Trabajo seleccionado</p>
-            <span>{projects.length.toString().padStart(2, "0")} proyectos</span>
+            <span>
+              <span data-count={projects.length} data-count-pad="2">
+                {projects.length.toString().padStart(2, "0")}
+              </span>{" "}
+              proyectos
+            </span>
           </div>
           <h2>Productos digitales llevados a producción.</h2>
           <p>
@@ -232,11 +258,26 @@ export default function Home() {
         <div className="project-list">
           {projects.map((project) => {
             const primaryLink = project.links[0];
+            const caseStudyHref =
+              "caseStudy" in project ? project.caseStudy : undefined;
+            const visualHref = caseStudyHref ?? primaryLink.href;
 
             return (
-              <article className="project" key={project.name}>
+              <article
+                className="project"
+                data-project={project.number}
+                key={project.name}
+              >
                 <header className="project-header">
-                  <span>Proyecto / {project.number}</span>
+                  <span>
+                    Proyecto /{" "}
+                    <span
+                      data-count={Number(project.number)}
+                      data-count-pad="2"
+                    >
+                      {project.number}
+                    </span>
+                  </span>
                   <div className="project-tags" aria-label="Categorías">
                     {project.tags.map((tag) => (
                       <span key={tag}>{tag}</span>
@@ -254,6 +295,15 @@ export default function Home() {
                     <div className="project-meta">
                       <p>{project.stack}</p>
                       <div className="project-links">
+                        {caseStudyHref ? (
+                          <TrackedLink
+                            href={caseStudyHref}
+                            gaEvent="case_study_click"
+                            gaParams={{ project: project.name }}
+                          >
+                            Ver caso <span aria-hidden="true">→</span>
+                          </TrackedLink>
+                        ) : null}
                         {project.links.map((link) => (
                           <TrackedLink
                             href={link.href}
@@ -270,26 +320,55 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <TrackedLink
-                    href={primaryLink.href}
-                    className="project-visual"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Visitar ${project.name}; se abre en una pestaña nueva`}
-                    gaEvent="project_image_click"
-                    gaParams={{ project: project.name, label: primaryLink.label }}
-                  >
-                    <Image
-                      src={project.image}
-                      alt={`${project.name}: vista del producto en web y móvil`}
-                      fill
-                      sizes="(max-width: 900px) calc(100vw - 48px), 62vw"
-                      unoptimized
+                  <div className="project-visual-wrap">
+                    <span
+                      className="project-depth-layer project-depth-layer--back"
+                      aria-hidden="true"
                     />
-                    <span className="project-visual-link" aria-hidden="true">
-                      Ver proyecto <strong>↗</strong>
-                    </span>
-                  </TrackedLink>
+                    <span
+                      className="project-depth-layer project-depth-layer--front"
+                      aria-hidden="true"
+                    />
+                    <TrackedLink
+                      href={visualHref}
+                      className="project-visual"
+                      target={caseStudyHref ? undefined : "_blank"}
+                      rel={caseStudyHref ? undefined : "noreferrer"}
+                      aria-label={
+                        caseStudyHref
+                          ? `Ver el caso de estudio de ${project.name}`
+                          : `Visitar ${project.name}; se abre en una pestaña nueva`
+                      }
+                      gaEvent={
+                        caseStudyHref
+                          ? "case_study_click"
+                          : "project_image_click"
+                      }
+                      gaParams={{
+                        project: project.name,
+                        label: caseStudyHref
+                          ? "case_study"
+                          : primaryLink.label,
+                      }}
+                    >
+                      <span className="project-image-motion">
+                        <span className="project-image-depth">
+                          <Image
+                            src={project.image}
+                            alt={`${project.name}: vista del producto en web y móvil`}
+                            fill
+                            sizes="(max-width: 900px) calc(100vw - 48px), 62vw"
+                            unoptimized
+                          />
+                        </span>
+                      </span>
+                      <span className="project-interface-grid" aria-hidden="true" />
+                      <span className="project-visual-link" aria-hidden="true">
+                        {caseStudyHref ? "Ver caso" : "Ver proyecto"}{" "}
+                        <strong>{caseStudyHref ? "→" : "↗"}</strong>
+                      </span>
+                    </TrackedLink>
+                  </div>
                 </div>
               </article>
             );
@@ -298,6 +377,11 @@ export default function Home() {
         </section>
 
         <section className="services-section shell" id="services">
+        <div className="section-seam" aria-hidden="true">
+          <span className="section-seam__line" />
+          <i className="section-seam__node" />
+        </div>
+
         <div className="section-heading compact">
           <div>
             <p className="section-index">02 / Capacidades</p>
@@ -313,6 +397,8 @@ export default function Home() {
         <div className="services-list">
           {services.map((service) => (
             <article className="service-row" key={service.number}>
+              <span className="service-glow" aria-hidden="true" />
+              <span className="service-rule" aria-hidden="true" />
               <span className="service-number">{service.number}</span>
               <h3 className="service-name">{service.name}</h3>
               <p className="service-desc">{service.description}</p>
@@ -328,6 +414,11 @@ export default function Home() {
         </section>
 
         <section className="stack-section shell">
+        <div className="section-seam" aria-hidden="true">
+          <span className="section-seam__line" />
+          <i className="section-seam__node" />
+        </div>
+
         <div className="section-heading compact">
           <div>
             <p className="section-index">03 / Tecnología</p>
@@ -341,6 +432,10 @@ export default function Home() {
         </div>
 
         <div className="stack-list">
+          <span className="stack-signal" aria-hidden="true">
+            <span className="stack-signal__line" />
+            <i className="stack-signal__node" />
+          </span>
           {stack.map(([label, value], index) => (
             <div key={label}>
               <span>0{index + 1}</span>
@@ -353,6 +448,11 @@ export default function Home() {
       </main>
 
       <footer className="contact-section" id="contacto">
+        <div className="section-seam shell" aria-hidden="true">
+          <span className="section-seam__line" />
+          <i className="section-seam__node" />
+        </div>
+
         <div className="contact-shell shell">
           <div className="footer-copy">
             <p className="section-index">04 / Empecemos</p>
@@ -386,7 +486,17 @@ export default function Home() {
               </TrackedLink>
             </div>
           </div>
-          <ContactForm />
+          <div className="contact-form-stage">
+            <span
+              className="contact-form-layer contact-form-layer--back"
+              aria-hidden="true"
+            />
+            <span
+              className="contact-form-layer contact-form-layer--front"
+              aria-hidden="true"
+            />
+            <ContactForm />
+          </div>
         </div>
       </footer>
 

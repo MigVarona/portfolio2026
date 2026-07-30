@@ -15,44 +15,51 @@ type MagneticButtonProps = {
   gaParams?: Record<string, string>;
 };
 
-export function MagneticButton({ href, className, children, gaEvent, gaParams }: MagneticButtonProps) {
+export function MagneticButton({
+  href,
+  className,
+  children,
+  gaEvent,
+  gaParams,
+}: MagneticButtonProps) {
   const buttonRef = useRef<HTMLAnchorElement>(null);
 
   useGSAP(
-    (_, contextSafe) => {
+    () => {
       const button = buttonRef.current;
-      if (!button || !contextSafe) return;
+      if (!button) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!window.matchMedia("(pointer: fine)").matches) return;
 
-      const onMove = contextSafe((event: MouseEvent) => {
+      const moveX = gsap.quickTo(button, "x", {
+        duration: 0.38,
+        ease: "power3.out",
+      });
+      const moveY = gsap.quickTo(button, "y", {
+        duration: 0.38,
+        ease: "power3.out",
+      });
+
+      const onMove = (event: PointerEvent) => {
         const rect = button.getBoundingClientRect();
         const x = event.clientX - rect.left - rect.width / 2;
         const y = event.clientY - rect.top - rect.height / 2;
 
-        gsap.to(button, {
-          x: x * 0.18,
-          y: y * 0.18,
-          duration: 0.35,
-          ease: "power3.out",
-          overwrite: true,
-        });
-      });
+        moveX(x * 0.18);
+        moveY(y * 0.18);
+      };
 
-      const onLeave = contextSafe(() => {
-        gsap.to(button, {
-          x: 0,
-          y: 0,
-          duration: 0.55,
-          ease: "elastic.out(1, 0.55)",
-        });
-      });
+      const onLeave = () => {
+        moveX(0);
+        moveY(0);
+      };
 
-      button.addEventListener("mousemove", onMove);
-      button.addEventListener("mouseleave", onLeave);
+      button.addEventListener("pointermove", onMove, { passive: true });
+      button.addEventListener("pointerleave", onLeave);
 
       return () => {
-        button.removeEventListener("mousemove", onMove);
-        button.removeEventListener("mouseleave", onLeave);
+        button.removeEventListener("pointermove", onMove);
+        button.removeEventListener("pointerleave", onLeave);
       };
     },
     { scope: buttonRef },

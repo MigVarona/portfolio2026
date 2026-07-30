@@ -6,6 +6,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 
+import { SiteMotionLayer } from "@/components/site-motion-layer";
+
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 type AnimatedMainProps = {
@@ -34,7 +36,41 @@ export function AnimatedMain({ children }: AnimatedMainProps) {
         };
 
         gsap.ticker.add(tick);
-        gsap.ticker.lagSmoothing(0);
+
+        const hero = rootRef.current?.querySelector<HTMLElement>(".hero");
+        const heroLines = hero
+          ? Array.from(hero.querySelectorAll<HTMLElement>(".hero-line"))
+          : [];
+        let removeHeroPointerListeners: (() => void) | undefined;
+
+        if (hero && window.matchMedia("(pointer: fine)").matches) {
+          const lineXSetters = heroLines.map((line) =>
+            gsap.quickTo(line, "x", {
+              duration: 0.9,
+              ease: "power3.out",
+            }),
+          );
+          const onHeroPointerMove = (event: PointerEvent) => {
+            const rect = hero.getBoundingClientRect();
+            const normalizedX = (event.clientX - rect.left) / rect.width - 0.5;
+
+            lineXSetters.forEach((setLineX, index) => {
+              setLineX(normalizedX * (index + 1) * 1.4);
+            });
+          };
+          const onHeroPointerLeave = () => {
+            lineXSetters.forEach((setLineX) => setLineX(0));
+          };
+
+          hero.addEventListener("pointermove", onHeroPointerMove, {
+            passive: true,
+          });
+          hero.addEventListener("pointerleave", onHeroPointerLeave);
+          removeHeroPointerListeners = () => {
+            hero.removeEventListener("pointermove", onHeroPointerMove);
+            hero.removeEventListener("pointerleave", onHeroPointerLeave);
+          };
+        }
 
         gsap.from(".nav", {
           y: -12,
@@ -45,83 +81,82 @@ export function AnimatedMain({ children }: AnimatedMainProps) {
 
         gsap
           .timeline({ defaults: { ease: "power2.out" } })
-          .from(".hero-meta", { y: 14, autoAlpha: 0, duration: 0.45 })
-          .from(".hero-copy .eyebrow", { y: 16, autoAlpha: 0, duration: 0.45 }, "-=0.2")
-          .from(".hero-copy h1", { y: 26, autoAlpha: 0, duration: 0.72 }, "-=0.28")
-          .from(".hero-intro", { y: 18, autoAlpha: 0, duration: 0.52 }, "-=0.34")
+          .from(
+            ".hero-meta",
+            { y: 14, autoAlpha: 0, duration: 0.45 },
+            0,
+          )
+          .from(
+            ".hero-copy .eyebrow",
+            { y: 16, autoAlpha: 0, duration: 0.45 },
+            "-=0.2",
+          )
+          .from(
+            ".hero-line > span",
+            {
+              yPercent: 112,
+              duration: 0.82,
+              stagger: 0.09,
+              ease: "power3.out",
+            },
+            "-=0.25",
+          )
+          .from(
+            ".hero-intro",
+            { y: 22, autoAlpha: 0, duration: 0.56 },
+            "-=0.38",
+          )
           .from(
             ".hero-principles > div",
-            { y: 16, autoAlpha: 0, duration: 0.46, stagger: 0.07 },
+            { y: 22, autoAlpha: 0, duration: 0.5, stagger: 0.09 },
             "-=0.35",
           );
 
-        const revealTargets =
-          ".section-heading, .service-row, .stack-list > div";
+        const counters = gsap.utils.toArray<HTMLElement>(
+          rootRef.current?.querySelectorAll("[data-count]") ?? [],
+        );
+        const counterValues: Array<{ current: number }> = [];
+        const originalCounterText = new Map(
+          counters.map((counter) => [counter, counter.textContent ?? ""]),
+        );
 
-        gsap.set(revealTargets, { y: 24, autoAlpha: 0 });
+        counters.forEach((counter) => {
+          const target = Number(counter.dataset.count ?? "0");
+          const pad = Number(counter.dataset.countPad ?? "0");
+          const value = { current: 0 };
+          counterValues.push(value);
 
-        ScrollTrigger.batch(revealTargets, {
-          start: "top 90%",
-          once: true,
-          onEnter: (elements) => {
-            gsap.to(elements, {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.58,
-              stagger: 0.06,
-              ease: "power2.out",
-              overwrite: true,
-            });
-          },
-        });
-
-        document.querySelectorAll<HTMLElement>(".project").forEach((project) => {
-          const parts = project.querySelectorAll(
-            ".project-header, .project-copy, .project-visual",
-          );
-
-          gsap.set(parts, { y: 24, autoAlpha: 0 });
+          counter.textContent = String(0).padStart(pad, "0");
 
           ScrollTrigger.create({
-            trigger: project,
-            start: "top 86%",
+            trigger: counter,
+            start: "top 94%",
             once: true,
             onEnter: () => {
-              gsap.to(parts, {
-                y: 0,
-                autoAlpha: 1,
-                duration: 0.64,
-                stagger: 0.08,
+              gsap.to(value, {
+                current: target,
+                duration: 0.9,
                 ease: "power2.out",
-                overwrite: true,
+                snap: { current: 1 },
+                onUpdate: () => {
+                  counter.textContent = String(Math.round(value.current)).padStart(
+                    pad,
+                    "0",
+                  );
+                },
               });
             },
           });
         });
 
-        const contactParts = document.querySelectorAll(
-          ".contact-section .footer-copy, .contact-section .contact-form",
-        );
-
-        gsap.set(contactParts, { y: 24, autoAlpha: 0 });
-
-        ScrollTrigger.create({
-          trigger: ".contact-section",
-          start: "top 88%",
-          once: true,
-          onEnter: () => {
-            gsap.to(contactParts, {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.62,
-              stagger: 0.08,
-              ease: "power2.out",
-            });
-          },
-        });
-
         return () => {
           gsap.ticker.remove(tick);
+          removeHeroPointerListeners?.();
+          gsap.killTweensOf(heroLines);
+          gsap.killTweensOf(counterValues);
+          originalCounterText.forEach((text, counter) => {
+            counter.textContent = text;
+          });
           lenis.destroy();
         };
       }, rootRef);
@@ -134,6 +169,7 @@ export function AnimatedMain({ children }: AnimatedMainProps) {
   return (
     <div ref={rootRef} className="animated-main">
       {children}
+      <SiteMotionLayer />
     </div>
   );
 }
