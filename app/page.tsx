@@ -58,7 +58,7 @@ const projects = [
       "Tres roles distintos —público general, equipo de revisión y socios votantes— con accesos separados y flujos independientes dentro de un único sistema.",
     stack: "Next.js · Supabase · TypeScript",
     tags: ["Institucional", "Votaciones", "Admin"],
-    image: "/images/amae/amae4.png",
+    image: "/images/amae/amae-card.png",
     links: [{ label: "premiosamae.com", href: "https://www.premiosamae.com" }],
   },
   {
