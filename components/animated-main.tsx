@@ -72,46 +72,6 @@ export function AnimatedMain({ children }: AnimatedMainProps) {
           };
         }
 
-        gsap.from(".nav", {
-          y: -12,
-          autoAlpha: 0,
-          duration: 0.55,
-          ease: "power2.out",
-        });
-
-        gsap
-          .timeline({ defaults: { ease: "power2.out" } })
-          .from(
-            ".hero-meta",
-            { y: 14, autoAlpha: 0, duration: 0.45 },
-            0,
-          )
-          .from(
-            ".hero-copy .eyebrow",
-            { y: 16, autoAlpha: 0, duration: 0.45 },
-            "-=0.2",
-          )
-          .from(
-            ".hero-line > span",
-            {
-              yPercent: 140,
-              duration: 0.82,
-              stagger: 0.09,
-              ease: "power3.out",
-            },
-            "-=0.25",
-          )
-          .from(
-            ".hero-intro",
-            { y: 22, autoAlpha: 0, duration: 0.56 },
-            "-=0.38",
-          )
-          .from(
-            ".hero-principles > div",
-            { y: 22, autoAlpha: 0, duration: 0.5, stagger: 0.09 },
-            "-=0.35",
-          );
-
         const counters = gsap.utils.toArray<HTMLElement>(
           rootRef.current?.querySelectorAll("[data-count]") ?? [],
         );

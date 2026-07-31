@@ -152,6 +152,7 @@ export default function Home() {
           <a href="#work">Proyectos</a>
           <TrackedLink
             href="/proyectos/renew"
+            className="nav-case-link"
             gaEvent="case_study_click"
             gaParams={{ project: "RENEW", location: "nav" }}
           >

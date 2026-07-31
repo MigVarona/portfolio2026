@@ -1686,12 +1686,14 @@ button.button:disabled {
   }
 
   .nav {
-    min-height: 62px;
-    gap: 14px;
+    grid-template-columns: 1fr;
+    grid-template-rows: 48px 42px;
+    gap: 0;
+    min-height: 90px;
   }
 
   .nav::before {
-    height: 62px;
+    height: 90px;
   }
 
   .brand img,
@@ -1699,23 +1701,44 @@ button.button:disabled {
     width: 118px;
   }
 
+  .nav > .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
   .nav nav {
-    gap: 14px;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+    gap: 16px;
+    justify-content: flex-start;
+    border-top: 1px solid var(--line);
   }
 
   .nav nav a {
-    min-height: 46px;
+    min-height: 42px;
     font-size: 9px;
+    white-space: nowrap;
   }
 
   .nav-cta {
     display: none;
   }
 
+  .nav nav .nav-case-link {
+    min-height: 28px;
+    padding: 0 10px;
+    border: 1px solid rgba(199, 239, 71, 0.44);
+    border-radius: 999px;
+    background: rgba(199, 239, 71, 0.07);
+    color: var(--accent);
+  }
+
   .hero {
-    min-height: calc(100svh - 62px);
+    min-height: calc(100svh - 90px);
     padding: 36px 0 34px;
-    scroll-margin-top: 62px;
+    scroll-margin-top: 90px;
   }
 
   .hero-living-field__canvas {
