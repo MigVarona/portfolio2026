@@ -20,6 +20,11 @@ export function CaseStudyMotion({ children }: CaseStudyMotionProps) {
       const root = rootRef.current;
       if (!root) return;
 
+      // The server-rendered page stays hidden until GSAP has applied every
+      // intro start state. This prevents the hero from flashing once before
+      // hydration and then appearing a second time through the animation.
+      gsap.set(root, { visibility: "visible" });
+
       const media = gsap.matchMedia();
 
       media.add("(prefers-reduced-motion: no-preference)", () => {
@@ -179,7 +184,11 @@ export function CaseStudyMotion({ children }: CaseStudyMotionProps) {
   );
 
   return (
-    <div ref={rootRef} className="case-study-motion">
+    <div
+      ref={rootRef}
+      className="case-study-motion"
+      style={{ visibility: "hidden" }}
+    >
       {children}
     </div>
   );

@@ -422,6 +422,11 @@ h1 {
 
 .hero-line {
   display: block;
+  /* line-height: 0.9 hace que la caja sea mas baja que los glifos, asi que
+     ampliamos la zona de recorte hacia abajo para no cortar las descendentes
+     (g, p) y compensamos con margen negativo para no alterar el interlineado. */
+  margin-bottom: -0.22em;
+  padding-bottom: 0.22em;
   overflow: hidden;
   color: var(--text);
   white-space: nowrap;

@@ -9,6 +9,19 @@ import { TrackedLink } from "@/components/tracked-link";
 const projects = [
   {
     number: "01",
+    name: "FLARE",
+    type: "Web app / organización de grupos",
+    summary:
+      "Un espacio para organizar cualquier grupo. Centraliza mensajes, avisos, fotos y recordatorios para equipos de trabajo, proyectos, estudios, asociaciones y comunidades.",
+    decision:
+      "Una experiencia compartida, clara y accesible desde web y móvil, diseñada para que la información importante del grupo no se pierda entre distintas herramientas.",
+    stack: "Web · App · Diseño de producto",
+    tags: ["Producto", "Comunidad", "Responsive"],
+    image: "/images/ChatGPT Image 29 jul 2026, 17_26_47.png",
+    links: [{ label: "holaflare.xyz", href: "https://www.holaflare.xyz/" }],
+  },
+  {
+    number: "02",
     name: "Bookarta",
     type: "SaaS para restaurantes / producto propio",
     summary:
@@ -24,7 +37,7 @@ const projects = [
     ],
   },
   {
-    number: "02",
+    number: "03",
     name: "RENEW",
     type: "Plataforma editorial de salud",
     summary:
@@ -36,19 +49,6 @@ const projects = [
     image: "/images/renew-habits/renew4.png",
     caseStudy: "/proyectos/renew",
     links: [{ label: "renew-habits.com", href: "https://www.renew-habits.com/" }],
-  },
-  {
-    number: "03",
-    name: "FLARE",
-    type: "Web app / organización de grupos",
-    summary:
-      "Un espacio para organizar cualquier grupo. Centraliza mensajes, avisos, fotos y recordatorios para equipos de trabajo, proyectos, estudios, asociaciones y comunidades.",
-    decision:
-      "Una experiencia compartida, clara y accesible desde web y móvil, diseñada para que la información importante del grupo no se pierda entre distintas herramientas.",
-    stack: "Web · App · Diseño de producto",
-    tags: ["Producto", "Comunidad", "Responsive"],
-    image: "/images/ChatGPT Image 29 jul 2026, 17_26_47.png",
-    links: [{ label: "holaflare.xyz", href: "https://www.holaflare.xyz/" }],
   },
   {
     number: "04",
@@ -194,9 +194,9 @@ export default function Home() {
         <div className="hero-bottom">
           <div className="hero-intro">
             <p className="lead">
-              Construimos productos digitales que resuelven problemas reales de
-              negocio. Estrategia, diseño y desarrollo en un equipo pequeño,
-              directo y cercano.
+              Construyo productos digitales que resuelven problemas reales de
+              negocio. Estrategia, diseño y desarrollo con una relación
+              directa y cercana.
             </p>
             <div className="actions">
               <MagneticButton
@@ -213,12 +213,12 @@ export default function Home() {
                 gaEvent="cta_click"
                 gaParams={{ location: "hero" }}
               >
-                Cuéntanos tu proyecto <span aria-hidden="true">↗</span>
+                Cuéntame tu proyecto <span aria-hidden="true">↗</span>
               </MagneticButton>
             </div>
           </div>
 
-          <dl className="hero-principles" aria-label="Nuestra forma de trabajar">
+          <dl className="hero-principles" aria-label="Mi forma de trabajar">
             {heroPrinciples.map((item, index) => (
               <div key={item.value}>
                 <span data-count={index + 1} data-count-pad="2">
@@ -389,7 +389,7 @@ export default function Home() {
           </div>
           <h2>La tecnología al servicio del problema.</h2>
           <p>
-            Primero entendemos el contexto. Después definimos una propuesta
+            Primero entiendo el contexto. Después defino una propuesta
             proporcionada al objetivo, al equipo y al momento del negocio.
           </p>
         </div>
@@ -426,7 +426,7 @@ export default function Home() {
           </div>
           <h2>Stack moderno. Criterio primero.</h2>
           <p>
-            Elegimos la tecnología por su capacidad para resolver, escalar y
+            Elijo la tecnología por su capacidad para resolver, escalar y
             mantenerse; no por seguir una tendencia.
           </p>
         </div>
@@ -458,7 +458,7 @@ export default function Home() {
             <p className="section-index">04 / Empecemos</p>
             <h2>Hablemos de tu próximo proyecto.</h2>
             <p>
-              Cuéntanos qué quieres resolver. Te responderemos con una lectura
+              Cuéntame qué quieres resolver. Te responderé con una lectura
               honesta del proyecto y un siguiente paso claro.
             </p>
 
@@ -481,7 +481,7 @@ export default function Home() {
                 gaParams={{ location: "footer" }}
               >
                 <span>WhatsApp</span>
-                <strong>Escríbenos ahora</strong>
+                <strong>Escríbeme ahora</strong>
                 <i aria-hidden="true">↗</i>
               </TrackedLink>
             </div>

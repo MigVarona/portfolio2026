@@ -94,7 +94,7 @@ export function AnimatedMain({ children }: AnimatedMainProps) {
           .from(
             ".hero-line > span",
             {
-              yPercent: 112,
+              yPercent: 140,
               duration: 0.82,
               stagger: 0.09,
               ease: "power3.out",

@@ -24,18 +24,18 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.wearecapa.es"),
   title: "WEARECAPA | Desarrollo web, apps, SaaS y producto digital",
   description:
-    "Consultoría de producto digital. Desarrollamos webs, apps, SaaS, dashboards a medida e integraciones con IA para empresas que necesitan producto real, no solo una web bonita.",
+    "Consultoría de producto digital. Diseño y desarrollo webs, apps, SaaS, dashboards a medida e integraciones con IA para empresas que necesitan producto real, no solo una web bonita.",
   openGraph: {
     title: "WEARECAPA | Desarrollo web, apps, SaaS y producto digital",
     description:
-      "Consultoría de producto digital. Desarrollamos webs, apps, SaaS, dashboards a medida e integraciones con IA para empresas que necesitan producto real, no solo una web bonita.",
+      "Consultoría de producto digital. Diseño y desarrollo webs, apps, SaaS, dashboards a medida e integraciones con IA para empresas que necesitan producto real, no solo una web bonita.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "WEARECAPA | Desarrollo web, apps, SaaS y producto digital",
     description:
-      "Consultoría de producto digital. Desarrollamos webs, apps, SaaS, dashboards a medida e integraciones con IA para empresas que necesitan producto real, no solo una web bonita.",
+      "Consultoría de producto digital. Diseño y desarrollo webs, apps, SaaS, dashboards a medida e integraciones con IA para empresas que necesitan producto real, no solo una web bonita.",
   },
 };
 

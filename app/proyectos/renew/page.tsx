@@ -150,7 +150,7 @@ export default function RenewCaseStudyPage() {
               <div className={styles.heroMedia}>
                 <Image
                   src="/images/renew-habits/renew4.png"
-                  alt="RENEW mostrado en ordenador, móvil y formato de aplicación"
+                  alt="Ecosistema RENEW mostrado en ordenador, móvil y formato de aplicación"
                   fill
                   priority
                   sizes="(max-width: 900px) calc(100vw - 32px), 1380px"
@@ -203,13 +203,39 @@ export default function RenewCaseStudyPage() {
           </section>
 
           <section
+            className={styles.identitySection}
+            aria-labelledby="renew-identity-title"
+            data-case-section
+          >
+            <div className={`shell ${styles.identityIntro}`}>
+              <div className={styles.sectionLabel} data-case-item>
+                <span>02</span>
+                <p>Dirección visual</p>
+              </div>
+              <div className={styles.identityCopy} data-case-item>
+                <p className={styles.identityKicker}>Science. Insight. Action.</p>
+                <h2 id="renew-identity-title">
+                  La calma visual también construye confianza.
+                </h2>
+                <p>
+                  Una identidad cálida y precisa aleja a RENEW del lenguaje
+                  clínico sin perder rigor. El sistema combina textura,
+                  fotografía orgánica, serif editorial y una capa funcional
+                  más directa.
+                </p>
+              </div>
+            </div>
+
+          </section>
+
+          <section
             className={`shell ${styles.decisionSection}`}
             id="decisiones"
             data-case-section
           >
             <div className={styles.sectionHeading} data-case-item>
               <div>
-                <span>02 / Decisiones</span>
+                <span>03 / Decisiones</span>
                 <p>Producto antes que decoración</p>
               </div>
               <h2>Tres decisiones que estructuran RENEW.</h2>
@@ -227,71 +253,143 @@ export default function RenewCaseStudyPage() {
           </section>
 
           <section
-            className={`shell ${styles.gallerySection}`}
+            className={styles.experienceSection}
             data-case-section
           >
-            <div className={styles.sectionHeading} data-case-item>
+            <div className={`shell ${styles.sectionHeading}`} data-case-item>
               <div>
-                <span>03 / Sistema</span>
-                <p>Una identidad que ordena</p>
+                <span>04 / Experiencia</span>
+                <p>Diseñar la confianza</p>
               </div>
-              <h2>Un lenguaje editorial, no una plantilla.</h2>
+              <h2>La evidencia forma parte de la interfaz.</h2>
             </div>
 
-            <div className={styles.gallery}>
-              <figure
-                className={`${styles.galleryCard} ${styles.galleryCardLarge}`}
-                data-case-item
-              >
-                <div className={styles.galleryMedia}>
+            <figure
+              className={`shell ${styles.articleVisual}`}
+              data-case-item
+            >
+              <div className={styles.articleFrame}>
+                <span className={styles.visualLayerBack} aria-hidden="true" />
+                <span className={styles.visualLayerFront} aria-hidden="true" />
+                <div className={styles.articleMedia}>
                   <Image
-                    src="/images/renew-habits/renew2.png"
-                    alt="Sistema visual y portada editorial de RENEW"
+                    src="/images/renew-habits/549173c9-4983-4bc8-a819-fa1383de7c7a.webp"
+                    alt="Artículo de RENEW en escritorio, con fuentes citadas y aviso editorial"
                     fill
-                    sizes="(max-width: 900px) calc(100vw - 48px), 68vw"
+                    sizes="100vw"
                     unoptimized
-                    data-case-parallax
+                  />
+                </div>
+              </div>
+              <figcaption>
+                <span>01 / Lectura editorial</span>
+                <p>
+                  Fuentes, revisión, tiempo de lectura y avisos de salud se
+                  integran en la jerarquía. La transparencia no vive en el pie
+                  de página: acompaña cada afirmación.
+                </p>
+              </figcaption>
+            </figure>
+
+            <div className={`shell ${styles.detailGrid}`}>
+              <figure className={styles.mobileVisual} data-case-item>
+                <div className={styles.mobileMedia}>
+                  <Image
+                    src="/images/renew-habits/04eb2fe2-c258-4f89-83d6-589274bc0c32.webp"
+                    alt="Dos vistas móviles de RENEW: acceso a la aplicación y lectura de un artículo"
+                    fill
+                    sizes="(max-width: 900px) calc(100vw - 48px), 48vw"
+                    unoptimized
                   />
                 </div>
                 <figcaption>
-                  <span>01</span>
-                  Identidad, contenidos y producto dentro del mismo sistema.
+                  <span>02 / Continuidad móvil</span>
+                  <p>
+                    El contenido mantiene su jerarquía, sus pruebas y sus
+                    llamadas a la acción en una lectura de una sola mano.
+                  </p>
                 </figcaption>
               </figure>
 
-              <figure className={styles.galleryCard} data-case-item>
-                <div className={styles.galleryMedia}>
-                  <Image
-                    src="/images/renew-habits/renew3.png"
-                    alt="RENEW adaptado a escritorio y móvil"
-                    fill
-                    sizes="(max-width: 900px) calc(100vw - 48px), 44vw"
-                    unoptimized
-                    data-case-parallax
-                  />
+              <div className={styles.discoveryStory} data-case-item>
+                <div>
+                  <p className={styles.detailIndex}>03 / Descubrimiento</p>
+                  <h3>Entrar por un tema. Quedarse por el sistema.</h3>
+                  <p>
+                    Categorías reconocibles, lectura relacionada y formatos
+                    breves convierten un artículo aislado en una ruta de
+                    conocimiento.
+                  </p>
                 </div>
-                <figcaption>
-                  <span>02</span>
-                  Una arquitectura consistente desde escritorio hasta móvil.
-                </figcaption>
-              </figure>
+              </div>
+            </div>
 
-              <figure className={styles.galleryCard} data-case-item>
-                <div className={styles.galleryMedia}>
-                  <Image
-                    src="/images/renew-habits/renew.png"
-                    alt="Página editorial de nutrición en RENEW"
-                    fill
-                    sizes="(max-width: 900px) calc(100vw - 48px), 44vw"
-                    unoptimized
-                    data-case-parallax
-                  />
+          </section>
+
+          <section className={styles.socialSection} data-case-section>
+            <div className={`shell ${styles.socialLayout}`}>
+              <div className={styles.socialCopy}>
+                <div className={styles.sectionLabel} data-case-item>
+                  <span>05</span>
+                  <p>Publicaciones</p>
                 </div>
-                <figcaption>
-                  <span>03</span>
-                  Jerarquía clara para entrar al contenido sin fricción.
-                </figcaption>
-              </figure>
+                <div className={styles.socialStatement} data-case-item>
+                  <p className={styles.detailIndex}>Dirección editorial</p>
+                  <h2>RENEW también vive fuera de la web.</h2>
+                  <p>
+                    Diseñé un sistema de publicaciones que extiende el universo
+                    editorial de RENEW a redes sociales mediante piezas
+                    reconocibles, claras y con identidad propia.
+                  </p>
+                  <dl className={styles.socialMeta}>
+                    <div>
+                      <dt>Alcance</dt>
+                      <dd>Concepto · dirección de arte · diseño</dd>
+                    </div>
+                    <div>
+                      <dt>Sistema</dt>
+                      <dd>Fotografía · tipografía · color editorial</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <div className={styles.socialGallery}>
+                <figure className={styles.socialCard} data-case-item>
+                  <div className={styles.socialMedia}>
+                    <Image
+                      src="/images/renew-habits/posts/guilty/02.png"
+                      alt="Publicación editorial de RENEW sobre la culpa como señal moral"
+                      fill
+                      sizes="(max-width: 720px) calc(100vw - 28px), 31vw"
+                      unoptimized
+                    />
+                  </div>
+                  <figcaption>
+                    <span>01</span>
+                    Fotografía y tensión tipográfica
+                  </figcaption>
+                </figure>
+
+                <figure
+                  className={`${styles.socialCard} ${styles.socialCardOffset}`}
+                  data-case-item
+                >
+                  <div className={styles.socialMedia}>
+                    <Image
+                      src="/images/renew-habits/posts/guilty/04.png"
+                      alt="Publicación editorial de RENEW sobre neurociencia con una imagen abstracta de espectro de color"
+                      fill
+                      sizes="(max-width: 720px) calc(100vw - 28px), 31vw"
+                      unoptimized
+                    />
+                  </div>
+                  <figcaption>
+                    <span>02</span>
+                    Ciencia convertida en lenguaje visual
+                  </figcaption>
+                </figure>
+              </div>
             </div>
           </section>
 
@@ -300,18 +398,18 @@ export default function RenewCaseStudyPage() {
             data-case-section
           >
             <div className={styles.sectionLabel} data-case-item>
-              <span>04</span>
+              <span>06</span>
               <p>Construcción</p>
             </div>
             <div className={styles.buildContent}>
               <h2 data-case-item>
-                Del modelo editorial a una plataforma mantenible.
+                Estrategia, diseño y código en una misma dirección.
               </h2>
               <p data-case-item>
-                La implementación conecta frontend, contenido y negocio como
-                partes de un mismo producto. Las decisiones técnicas se
-                tomaron para publicar con consistencia, crecer por categorías
-                y evolucionar la plataforma sin rehacerla.
+                Asumí la definición funcional, la arquitectura de información,
+                el sistema visual, el desarrollo full-stack y la puesta en
+                producción. La implementación conecta contenido y negocio como
+                partes del mismo producto.
               </p>
               <div className={styles.layerGrid}>
                 {productLayers.map(([number, label, value]) => (
@@ -326,35 +424,13 @@ export default function RenewCaseStudyPage() {
           </section>
 
           <section
-            className={`shell ${styles.ownershipSection}`}
-            data-case-section
-          >
-            <div className={styles.ownershipLead} data-case-item>
-              <p>Dirección y ejecución</p>
-              <h2>Miguel Varona.</h2>
-            </div>
-            <div className={styles.ownershipCopy}>
-              <p data-case-item>
-                En RENEW asumí la definición funcional, la arquitectura de
-                información, el desarrollo full-stack, el sistema de
-                componentes y la puesta en producción.
-              </p>
-              <p data-case-item>
-                No fue un ejercicio de branding aislado. El trabajo consistió
-                en convertir una idea editorial en un producto coherente,
-                operable y preparado para monetizar.
-              </p>
-            </div>
-          </section>
-
-          <section
             className={`shell ${styles.resultSection}`}
             id="resultado"
             data-case-section
           >
             <div className={styles.resultTop}>
               <div className={styles.sectionLabel} data-case-item>
-                <span>05</span>
+                <span>07</span>
                 <p>Resultado</p>
               </div>
               <h2 data-case-item>
@@ -398,13 +474,28 @@ export default function RenewCaseStudyPage() {
         </article>
       </main>
 
-      <footer className={styles.footer}>
+      <footer className="bottom-footer">
         <div className="shell">
-          <Link href="/" aria-label="Volver a WEARECAPA">
-            WEARECAPA
+          <Link
+            className="bottom-footer-brand"
+            href="/"
+            aria-label="Volver al inicio"
+          >
+            <Image
+              src="/images/logos/wearecapa_header.svg"
+              alt="WEARECAPA"
+              width={156}
+              height={29}
+              unoptimized
+            />
           </Link>
-          <p>Estudio independiente fundado y dirigido por Miguel Varona.</p>
-          <span>© 2026</span>
+          <p>Digital Product Studio · Producto, web e IA</p>
+          <nav aria-label="Navegación del pie">
+            <Link href="/#work">Proyectos</Link>
+            <Link href="/#services">Servicios</Link>
+            <Link href="/#contacto">Contacto</Link>
+          </nav>
+          <span>© 2026 WEARECAPA</span>
         </div>
       </footer>
     </CaseStudyMotion>
