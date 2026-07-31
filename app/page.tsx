@@ -150,6 +150,13 @@ export default function Home() {
 
         <nav aria-label="Navegación principal">
           <a href="#work">Proyectos</a>
+          <TrackedLink
+            href="/proyectos/renew"
+            gaEvent="case_study_click"
+            gaParams={{ project: "RENEW", location: "nav" }}
+          >
+            RENEW — Caso
+          </TrackedLink>
           <a className="nav-secondary" href="#services">Servicios</a>
           <a href="#contacto">Contacto</a>
         </nav>

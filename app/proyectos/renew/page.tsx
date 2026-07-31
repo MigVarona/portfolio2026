@@ -60,7 +60,12 @@ export default function RenewCaseStudyPage() {
       </span>
 
       <header className={`nav shell ${styles.nav}`} data-case-nav>
-        <Link className="brand" href="/" aria-label="WEARECAPA, volver al inicio">
+        <Link
+          className="brand"
+          href="/"
+          prefetch={false}
+          aria-label="WEARECAPA, volver a la home"
+        >
           <Image
             src="/images/logos/wearecapa_header.svg"
             alt="WEARECAPA"
@@ -456,7 +461,9 @@ export default function RenewCaseStudyPage() {
 
           <section className={`shell ${styles.ctaSection}`} data-case-section>
             <p data-case-item>¿Tienes un producto que necesita estructura?</p>
-            <h2 data-case-item>Hablemos de cómo llevarlo a producción.</h2>
+            <h2 data-case-item>
+              Hablemos de cómo llevarlo a&nbsp;producción.
+            </h2>
             <div className={styles.ctaActions} data-case-item>
               <MagneticButton
                 className="button primary"

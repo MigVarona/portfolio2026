@@ -316,16 +316,16 @@ ul {
   z-index: 0;
   background:
     radial-gradient(
-      circle at 75% 46%,
-      rgba(199, 239, 71, 0.075),
-      transparent 14%
+      ellipse at 78% 48%,
+      rgba(199, 239, 71, 0.06),
+      transparent 22%
     ),
     radial-gradient(
-      ellipse at 76% 48%,
-      rgba(114, 145, 255, 0.055),
-      transparent 38%
+      ellipse at 82% 52%,
+      rgba(114, 145, 255, 0.035),
+      transparent 42%
     );
-  filter: blur(14px);
+  filter: blur(18px);
 }
 
 .hero-living-field__cursor-glow {

@@ -91,37 +91,56 @@ function getCardTarget(index: number, count: number) {
 
 function createBlueprints(count: number) {
   const random = seededRandom(20260730);
-  const layerCount = count <= 80 ? 6 : 8;
-  const pointsPerLayer = Math.floor(count / layerCount);
+  const layerCount = count <= 80 ? 5 : 7;
+  const pointsPerLayer = Math.ceil(count / layerCount);
   const particles = Array.from({ length: count }, (_, index) => {
     const layer = Math.min(
       layerCount - 1,
       Math.floor(index / pointsPerLayer),
     );
     const order = index % pointsPerLayer;
-    const layerProgress = (layer + 1) / layerCount;
     const orderProgress = order / Math.max(pointsPerLayer - 1, 1);
-    const gap = 1.28;
-    const angle =
-      gap * 0.5 +
-      orderProgress * (Math.PI * 2 - gap) +
-      Math.sin(layer * 1.31) * 0.022;
-    const contourWarp =
-      Math.sin(angle * 3 + layer * 0.78) * 0.006 * layerProgress;
-    const radiusX = 0.035 + layerProgress * 0.245 + contourWarp;
-    const radiusY = 0.052 + layerProgress * 0.38 + contourWarp * 1.35;
+    const layerProgress = layer / Math.max(layerCount - 1, 1);
+    const direction = layer % 2 === 0 ? 1 : -1;
+    const routeDepth = 0.026 + (layer % 3) * 0.009;
+
+    let routeOffset = 0;
+
+    if (orderProgress >= 0.2 && orderProgress < 0.38) {
+      routeOffset =
+        ((orderProgress - 0.2) / 0.18) * routeDepth * direction;
+    } else if (orderProgress >= 0.38 && orderProgress < 0.64) {
+      routeOffset = routeDepth * direction;
+    } else if (orderProgress >= 0.64 && orderProgress < 0.8) {
+      routeOffset =
+        routeDepth * direction -
+        ((orderProgress - 0.64) / 0.16) *
+          routeDepth *
+          1.75 *
+          direction;
+    } else if (orderProgress >= 0.8) {
+      routeOffset = routeDepth * -0.75 * direction;
+    }
+
+    const turnA = Math.round((pointsPerLayer - 1) * 0.38);
+    const turnB = Math.round((pointsPerLayer - 1) * 0.78);
     const accent =
-      ((order === 0 || order === pointsPerLayer - 1) && layer % 2 === 0) ||
-      (layer === 3 && order === Math.floor(pointsPerLayer * 0.58));
+      (order === turnA && layer % 2 === 0) ||
+      (order === turnB && layer % 2 === 1) ||
+      (order === pointsPerLayer - 1 && layer % 3 === 0);
 
     return {
-      nx: 0.77 + Math.cos(angle) * radiusX,
-      ny: 0.48 + Math.sin(angle) * radiusY,
+      nx: 0.52 + orderProgress * 0.54,
+      ny:
+        0.17 +
+        layerProgress * 0.66 +
+        routeOffset +
+        (random() - 0.5) * 0.002,
       radius: (accent ? 1.42 : 0.72) + random() * (accent ? 0.72 : 0.68),
-      phase: angle + layer * 0.52 + random() * 0.12,
-      drift: 0.6 + random() * 1.25,
+      phase: layer * 0.68 + orderProgress * 1.4 + random() * 0.08,
+      drift: 0.35 + random() * 0.7,
       revealDelay:
-        layerProgress * 0.1 + orderProgress * 0.045 + random() * 0.018,
+        orderProgress * 0.12 + layerProgress * 0.045 + random() * 0.012,
       accent,
       layer,
       order,
@@ -191,16 +210,16 @@ function createEdges(blueprints: ParticleBlueprint[]) {
       edges.push([index, nextOnContour]);
     }
 
-    const radialInterval = pointsPerLayer <= 12 ? 4 : 5;
     const nextLayer = byPosition.get(
       `${particle.layer + 1}-${particle.order}`,
     );
+    const firstJunction = Math.round((pointsPerLayer - 1) * 0.38);
+    const secondJunction = Math.round((pointsPerLayer - 1) * 0.78);
 
     if (
       nextLayer !== undefined &&
-      particle.order > 0 &&
-      particle.order < pointsPerLayer - 1 &&
-      (particle.order + particle.layer * 2) % radialInterval === 0
+      (particle.order === firstJunction ||
+        (particle.order === secondJunction && particle.layer % 2 === 0))
     ) {
       edges.push([index, nextLayer]);
     }
@@ -367,10 +386,9 @@ export function HeroLivingField() {
             if (distance < radius && distance > 0.01) {
               const influence = 1 - distance / radius;
               const force =
-                influence * influence * 36 * state.pointerStrength;
-              const current = influence * 5.5 * state.pointerStrength;
-              targetX += (dx / distance) * force - (dy / distance) * current;
-              targetY += (dy / distance) * force + (dx / distance) * current;
+                influence * influence * 24 * state.pointerStrength;
+              targetX += (dx / distance) * force;
+              targetY += (dy / distance) * force;
             }
           }
 

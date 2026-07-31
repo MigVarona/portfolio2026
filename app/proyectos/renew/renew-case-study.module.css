@@ -143,7 +143,10 @@
 
 .heroVisual {
   position: relative;
+  width: 100%;
+  max-width: 1200px;
   margin-top: clamp(70px, 8vw, 118px);
+  margin-inline: auto;
   isolation: isolate;
 }
 

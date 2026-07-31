@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1584" height="396" viewBox="0 0 1584 396">
+  <defs>
+    <style>
+      .sans { font-family: Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    </style>
+  </defs>
+
+  <!-- LinkedIn's profile photo overlaps the quiet area to the left. -->
+  <g transform="translate(518 55)">
+    <g transform="translate(22 0)" stroke="#c7ef47" fill="none" stroke-width="2.3" stroke-linejoin="round">
+      <path d="M0 -14 L22 -4 L0 6 L-22 -4 Z"/>
+      <path d="M0 -2 L22 8 L0 18 L-22 8 Z"/>
+    </g>
+    <text class="sans" x="64" y="10" font-size="28">
+      <tspan fill="#a1a1aa" font-weight="300" letter-spacing="4">WEARE</tspan>
+      <tspan fill="#f4f4f5" font-weight="700" letter-spacing="2">CAPA</tspan>
+    </text>
+  </g>
+
+  <line x1="518" y1="106" x2="1516" y2="106" stroke="#ffffff" stroke-opacity=".14"/>
+
+  <text class="sans" x="518" y="180" fill="#f4f4f5" font-size="52" font-weight="700" letter-spacing="-2.4">
+    Desarrollo de webs, apps,
+  </text>
+  <text class="sans" x="518" y="240" fill="#a1a1aa" font-size="52" font-weight="700" letter-spacing="-2.4">
+    SaaS y producto digital.
+  </text>
+
+  <g transform="translate(518 318)">
+    <rect x="0" y="-7" width="18" height="2" fill="#c7ef47"/>
+    <text class="mono" x="32" y="0" fill="#c7ef47" font-size="12" font-weight="700" letter-spacing="1.5">
+      ESTRATEGIA · DISEÑO · DESARROLLO FULL-STACK
+    </text>
+  </g>
+
+  <text class="mono" x="1516" y="318" text-anchor="end" fill="#f4f4f5" font-size="13" font-weight="700" letter-spacing="1">
+    WEARECAPA.ES ↗
+  </text>
+</svg>
