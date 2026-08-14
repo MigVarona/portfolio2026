@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { CaseStudyMotion } from "@/components/case-study-motion";
+import { CaseStudiesMenu } from "@/components/case-studies-menu";
 import { MagneticButton } from "@/components/magnetic-button";
 import { TrackedLink } from "@/components/tracked-link";
 
@@ -77,6 +78,7 @@ export default function RenewCaseStudyPage() {
 
         <nav aria-label="Navegación del caso de estudio">
           <Link href="/#work">Proyectos</Link>
+          <CaseStudiesMenu current="renew" />
           <a className="nav-secondary" href="#decisiones">
             Decisiones
           </a>

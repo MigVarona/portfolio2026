@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { AnimatedMain } from "@/components/animated-main";
+import { CaseStudiesMenu } from "@/components/case-studies-menu";
 import { ContactForm } from "@/components/contact-form";
 import { HeroLivingField } from "@/components/hero-living-field";
 import { MagneticButton } from "@/components/magnetic-button";
@@ -61,6 +62,7 @@ const projects = [
     stack: "Next.js · Supabase · TypeScript",
     tags: ["Institucional", "Votaciones", "Admin"],
     image: "/images/amae/amae-card.png",
+    caseStudy: "/proyectos/amae",
     links: [{ label: "premiosamae.com", href: "https://www.premiosamae.com" }],
   },
   {
@@ -150,14 +152,7 @@ export default function Home() {
 
         <nav aria-label="Navegación principal">
           <a href="#work">Proyectos</a>
-          <TrackedLink
-            href="/proyectos/renew"
-            className="nav-case-link"
-            gaEvent="case_study_click"
-            gaParams={{ project: "RENEW", location: "nav" }}
-          >
-            RENEW — Caso
-          </TrackedLink>
+          <CaseStudiesMenu />
           <a className="nav-secondary" href="#services">Servicios</a>
           <a href="#contacto">Contacto</a>
         </nav>
