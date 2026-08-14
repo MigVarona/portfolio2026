@@ -520,6 +520,13 @@ export default function AmaeCaseStudyPage() {
                     principio a fin y convertir una operativa compleja en una
                     experiencia clara para participantes, organización y socios.
                   </p>
+                  <div className={styles.resultMetric} data-case-item>
+                    <strong>+200</strong>
+                    <p>
+                      En esta primera fase de la convocatoria ya se han recibido
+                      más de 200 inscripciones a través de la plataforma.
+                    </p>
+                  </div>
                   <div className={styles.resultPoints} data-case-item>
                     <p>Un único sistema para cinco fases.</p>
                     <p>Tres perfiles con recorridos independientes.</p>

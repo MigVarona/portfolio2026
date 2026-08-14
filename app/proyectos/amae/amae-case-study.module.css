@@ -876,12 +876,38 @@
   line-height: 1.72;
 }
 
+.resultMetric {
+  display: grid;
+  grid-template-columns: minmax(112px, 0.35fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 54px);
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
+  padding: clamp(24px, 3vw, 36px) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.resultMetric strong {
+  color: var(--case-accent);
+  font-size: clamp(54px, 5.8vw, 84px);
+  line-height: 0.85;
+  letter-spacing: -0.065em;
+}
+
+.resultMetric p {
+  max-width: 39ch;
+  color: var(--case-paper);
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+}
+
 .resultPoints {
   display: grid;
   gap: 0;
   width: 100%;
-  margin-top: 10px;
-  border-top: 1px solid var(--line);
 }
 
 .resultPoints p {
@@ -1318,6 +1344,10 @@
 
   .resultMedia {
     box-shadow: 12px 14px 0 rgba(199, 239, 71, 0.09);
+  }
+
+  .resultMetric {
+    grid-template-columns: 1fr;
   }
 
   .ctaSection h2 {

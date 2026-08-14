@@ -8,4 +8,6 @@ out
 dist
 *.log
 .DS_Store
+._*
+*.tsbuildinfo
 private/

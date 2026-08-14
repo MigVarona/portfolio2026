@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Premios AMAE - Carrusel de LinkedIn</title>
+  <style>
+    @font-face {
+      font-family: "Montserrat Local";
+      src: url("./assets/montserrat.woff2") format("woff2");
+      font-weight: 300 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --ink: #05090c;
+      --ink-2: #0a0f13;
+      --paper: #f3f0eb;
+      --muted: #9d9995;
+      --line: #252b30;
+      --red: #d44f54;
+      --red-deep: #9e2f36;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      margin: 0;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "Montserrat Local", Montserrat, Arial, sans-serif;
+    }
+
+    body { -webkit-font-smoothing: antialiased; }
+
+    .slide {
+      position: relative;
+      display: none;
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 72% 27%, rgba(212, 79, 84, .10), transparent 32%),
+        var(--ink);
+    }
+
+    .slide.active { display: block; }
+
+    .grain {
+      position: absolute;
+      inset: 0;
+      opacity: .12;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    .rule {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background: var(--red);
+    }
+
+    .meta {
+      position: absolute;
+      z-index: 10;
+      top: 58px;
+      left: 66px;
+      right: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .meta .project { color: var(--paper); }
+    .meta .project b { color: var(--red); }
+
+    .kicker {
+      margin: 0 0 25px;
+      color: var(--red);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1, h2 {
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+
+    h1 {
+      max-width: 910px;
+      margin-bottom: 32px;
+      font-size: 84px;
+      line-height: .98;
+      font-weight: 760;
+    }
+
+    h2 {
+      max-width: 880px;
+      margin-bottom: 30px;
+      font-size: 66px;
+      line-height: 1.02;
+      font-weight: 750;
+    }
+
+    .accent { color: var(--red); }
+
+    .lead {
+      max-width: 850px;
+      color: #b8b3ae;
+      font-size: 28px;
+      line-height: 1.45;
+      letter-spacing: -.015em;
+    }
+
+    .footer-line {
+      position: absolute;
+      z-index: 5;
+      left: 66px;
+      right: 66px;
+      bottom: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      color: #9d9995;
+      font-size: 16px;
+      font-weight: 560;
+      letter-spacing: .03em;
+    }
+
+    .footer-line strong {
+      color: var(--paper);
+      font-weight: 650;
+    }
+
+    .browser {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #2d3439;
+      border-radius: 20px;
+      background: #0a0e11;
+      box-shadow: 0 35px 80px rgba(0,0,0,.55);
+    }
+
+    .browser::before {
+      content: "";
+      display: block;
+      height: 38px;
+      border-bottom: 1px solid #252b30;
+      background:
+        radial-gradient(circle at 18px 19px, #d44f54 0 4px, transparent 5px),
+        radial-gradient(circle at 36px 19px, #8e8985 0 4px, transparent 5px),
+        radial-gradient(circle at 54px 19px, #8e8985 0 4px, transparent 5px),
+        #11161a;
+    }
+
+    .browser img {
+      display: block;
+      width: 100%;
+      height: calc(100% - 38px);
+      object-fit: cover;
+      object-position: top;
+    }
+
+    /* Slide 1 */
+    .cover-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 52% center;
+      filter: saturate(.78) contrast(1.12) brightness(.69);
+    }
+
+    .cover-wash {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(5,9,12,.22) 0%, rgba(5,9,12,.48) 34%, rgba(5,9,12,.95) 100%),
+        linear-gradient(90deg, rgba(5,9,12,.88) 0%, rgba(5,9,12,.20) 75%);
+    }
+
+    .cover-content {
+      position: absolute;
+      z-index: 3;
+      left: 66px;
+      right: 66px;
+      bottom: 148px;
+    }
+
+    .cover-content h1 { max-width: 930px; font-size: 92px; }
+
+    .cover-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      margin-top: 8px;
+      color: #cbc6c0;
+      font-size: 21px;
+      font-weight: 520;
+    }
+
+    .cover-tag i {
+      width: 44px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    /* Slide 2 */
+    .s2-copy {
+      position: absolute;
+      top: 160px;
+      left: 66px;
+      right: 66px;
+    }
+
+    .s2-copy h2 { max-width: 900px; }
+
+    .s2-browser {
+      position: absolute;
+      top: 540px;
+      left: 66px;
+      width: 948px;
+      height: 510px;
+      transform: rotate(-1.2deg);
+    }
+
+    .stats {
+      position: absolute;
+      left: 66px;
+      right: 66px;
+      bottom: 94px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat {
+      min-height: 136px;
+      padding: 26px 28px 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border-right: 0; }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--paper);
+      font-size: 42px;
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.35;
+    }
+
+    /* Slide 3 */
+    .s3-copy {
+      position: absolute;
+      top: 160px;
+      left: 66px;
+      right: 66px;
+    }
+
+    .audiences {
+      position: absolute;
+      top: 475px;
+      left: 66px;
+      right: 66px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .audience {
+      position: relative;
+      min-height: 205px;
+      padding: 34px 38px 32px 164px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(105deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+    }
+
+    .audience .num {
+      position: absolute;
+      top: 31px;
+      left: 38px;
+      color: var(--red);
+      font-size: 60px;
+      font-weight: 740;
+      letter-spacing: -.06em;
+    }
+
+    .audience h3 {
+      margin-bottom: 12px;
+      font-size: 30px;
+      font-weight: 680;
+      letter-spacing: -.025em;
+    }
+
+    .audience p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.48;
+    }
+
+    /* Slide 4 */
+    .s4-copy {
+      position: absolute;
+      top: 150px;
+      left: 66px;
+      right: 66px;
+    }
+
+    .timeline {
+      position: absolute;
+      z-index: 2;
+      top: 480px;
+      left: 66px;
+      right: 66px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 22px;
+      left: 20px;
+      right: 70px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--red), #4f2d31);
+    }
+
+    .phase {
+      position: relative;
+      padding-top: 61px;
+    }
+
+    .phase::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 0;
+      width: 25px;
+      height: 25px;
+      border: 6px solid var(--ink);
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 2px var(--red);
+    }
+
+    .phase:nth-child(n+4)::before { background: #55383b; box-shadow: 0 0 0 2px #55383b; }
+
+    .phase b {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .phase small {
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .s4-browser {
+      position: absolute;
+      top: 690px;
+      left: 66px;
+      width: 948px;
+      height: 490px;
+    }
+
+    .anon-layer {
+      position: absolute;
+      z-index: 4;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 145px;
+      padding: 17px 48px 20px;
+      border-top: 1px solid #1c2227;
+      background: linear-gradient(180deg, rgba(7, 11, 14, .98), #070b0e 24%);
+    }
+
+    .anon-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 13px;
+      color: #d8d4cf;
+      font-size: 12px;
+      font-weight: 670;
+      letter-spacing: .025em;
+    }
+
+    .anon-heading span:last-child {
+      color: #77736f;
+      font-size: 10px;
+      font-weight: 550;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .anon-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .anon-card {
+      height: 78px;
+      padding: 14px;
+      border: 1px solid #20262b;
+      border-radius: 10px;
+      background: #080c0f;
+    }
+
+    .anon-card i {
+      display: block;
+      height: 7px;
+      margin-bottom: 9px;
+      border-radius: 99px;
+      background: #32383d;
+    }
+
+    .anon-card i:first-child { width: 58%; background: #d44f54; opacity: .72; }
+    .anon-card i:nth-child(2) { width: 76%; }
+    .anon-card i:last-child { width: 43%; margin-bottom: 0; opacity: .58; }
+
+    /* Slide 5 */
+    .s5-copy {
+      position: absolute;
+      top: 145px;
+      left: 66px;
+      right: 66px;
+    }
+
+    .s5-copy h2 { max-width: 900px; }
+
+    .screen-stack {
+      position: absolute;
+      top: 545px;
+      left: 66px;
+      width: 948px;
+      height: 470px;
+    }
+
+    .screen-stack .browser {
+      position: absolute;
+      width: 560px;
+      height: 380px;
+    }
+
+    .screen-stack .admin {
+      top: 0;
+      left: 0;
+      transform: rotate(-3deg);
+    }
+
+    .screen-stack .socios {
+      right: 0;
+      bottom: 0;
+      transform: rotate(3deg);
+      border-color: rgba(212,79,84,.38);
+    }
+
+    .screen-label {
+      position: absolute;
+      z-index: 5;
+      padding: 12px 17px;
+      border: 1px solid #3a4146;
+      border-radius: 999px;
+      background: #0d1216;
+      color: var(--paper);
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .label-admin { top: 18px; left: 25px; }
+    .label-socios { right: 22px; bottom: 24px; border-color: rgba(212,79,84,.55); }
+
+    .stack {
+      position: absolute;
+      left: 66px;
+      right: 66px;
+      bottom: 88px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .stack span {
+      padding: 13px 19px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.025);
+      color: #beb9b4;
+      font-size: 17px;
+      font-weight: 570;
+    }
+
+    /* Slide 6 */
+    .closing-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(.68) contrast(1.08) brightness(.62);
+    }
+
+    .closing-wash {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(5,9,12,.42) 0%, rgba(5,9,12,.68) 58%, rgba(5,9,12,.98) 100%),
+        radial-gradient(circle at 80% 20%, rgba(212,79,84,.20), transparent 30%);
+    }
+
+    .closing-copy {
+      position: absolute;
+      z-index: 3;
+      top: 210px;
+      left: 66px;
+      right: 66px;
+    }
+
+    .closing-copy h2 {
+      max-width: 940px;
+      font-size: 76px;
+      line-height: 1.02;
+      text-shadow: 0 7px 24px rgba(0,0,0,.45);
+    }
+
+    .closing-cta {
+      position: absolute;
+      z-index: 4;
+      left: 66px;
+      bottom: 145px;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .closing-cta strong {
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .closing-cta span {
+      color: #bbb6b1;
+      font-size: 20px;
+    }
+
+    @media print {
+      html, body {
+        width: 1080px;
+        height: auto;
+        overflow: visible;
+      }
+      .slide {
+        display: block !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <section class="slide" data-slide="1">
+    <img class="cover-photo" src="../../public/nuestro_trabajo.jpeg" alt="Trofeo de los Premios AMAE" />
+    <div class="cover-wash"></div>
+    <div class="grain"></div>
+    <div class="rule"></div>
+    <div class="meta">
+      <span class="project">II PREMIOS <b>AMAE</b></span>
+      <span>01 / 06</span>
+    </div>
+    <div class="cover-content">
+      <p class="kicker">Case study · Producto digital</p>
+      <h1>La plataforma que hay <span class="accent">detrás</span> de unos premios.</h1>
+      <div class="cover-tag"><i></i><span>Diseño y desarrollo full-stack</span></div>
+    </div>
+    <div class="footer-line">
+      <span><strong>WEARECAPA</strong></span>
+      <span>premiosamae.com</span>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="2">
+    <div class="grain"></div>
+    <div class="rule"></div>
+    <div class="meta">
+      <span class="project">II PREMIOS <b>AMAE</b></span>
+      <span>02 / 06</span>
+    </div>
+    <div class="s2-copy">
+      <p class="kicker">El reto</p>
+      <h2>No era solo publicar <span class="accent">una web.</span></h2>
+      <p class="lead">Había que convertir el proceso completo de los premios en un único sistema.</p>
+    </div>
+    <div class="browser s2-browser">
+      <img src="./assets/home.png" alt="Página principal de Premios AMAE" />
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>10</strong><span>categorías</span></div>
+      <div class="stat"><strong>3</strong><span>perfiles de usuario</span></div>
+      <div class="stat"><strong>5</strong><span>fases conectadas</span></div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="3">
+    <div class="grain"></div>
+    <div class="rule"></div>
+    <div class="meta">
+      <span class="project">II PREMIOS <b>AMAE</b></span>
+      <span>03 / 06</span>
+    </div>
+    <div class="s3-copy">
+      <p class="kicker">Arquitectura de producto</p>
+      <h2>Un sistema. <span class="accent">Tres experiencias.</span></h2>
+      <p class="lead">Cada perfil necesitaba un recorrido propio, sin duplicar la complejidad.</p>
+    </div>
+    <div class="audiences">
+      <article class="audience">
+        <span class="num">01</span>
+        <h3>Participantes</h3>
+        <p>Inscripción de montaje o ayudantía, documentación, validaciones y confirmación.</p>
+      </article>
+      <article class="audience">
+        <span class="num">02</span>
+        <h3>Organización</h3>
+        <p>Revisión, edición, estados, filtros y exportaciones para gestionar candidaturas.</p>
+      </article>
+      <article class="audience">
+        <span class="num">03</span>
+        <h3>Socias y socios</h3>
+        <p>Acceso privado, votación por categorías, revisión y cierre definitivo del voto.</p>
+      </article>
+    </div>
+    <div class="footer-line">
+      <span><strong>Una misma plataforma</strong></span>
+      <span>Tres flujos independientes</span>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="4">
+    <div class="grain"></div>
+    <div class="rule"></div>
+    <div class="meta">
+      <span class="project">II PREMIOS <b>AMAE</b></span>
+      <span>04 / 06</span>
+    </div>
+    <div class="s4-copy">
+      <p class="kicker">El ciclo completo</p>
+      <h2>La plataforma <span class="accent">evoluciona</span> con la convocatoria.</h2>
+      <p class="lead">Contenido, navegación y accesos cambian según cada fase.</p>
+    </div>
+    <div class="timeline">
+      <div class="phase"><b>Inscripción</b><small>Recepción</small></div>
+      <div class="phase"><b>Revisión</b><small>Gestión</small></div>
+      <div class="phase"><b>Participantes</b><small>Publicación</small></div>
+      <div class="phase"><b>Votación</b><small>Socios</small></div>
+      <div class="phase"><b>Resultados</b><small>Recuento</small></div>
+    </div>
+    <div class="browser s4-browser">
+      <img src="./assets/participantes.png" alt="Página de participantes de Premios AMAE" />
+      <div class="anon-layer" aria-label="Datos de participantes anonimizados">
+        <div class="anon-heading">
+          <span>Vista de candidaturas</span>
+          <span>Datos anonimizados</span>
+        </div>
+        <div class="anon-cards" aria-hidden="true">
+          <div class="anon-card"><i></i><i></i><i></i></div>
+          <div class="anon-card"><i></i><i></i><i></i></div>
+          <div class="anon-card"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-line">
+      <span><strong>Del primer formulario al resultado final</strong></span>
+      <span>Todo conectado</span>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="5">
+    <div class="grain"></div>
+    <div class="rule"></div>
+    <div class="meta">
+      <span class="project">II PREMIOS <b>AMAE</b></span>
+      <span>05 / 06</span>
+    </div>
+    <div class="s5-copy">
+      <p class="kicker">Diseño + tecnología</p>
+      <h2>Una experiencia pública. Una operativa <span class="accent">privada.</span></h2>
+      <p class="lead">Accesos separados para administración y votación, dentro del mismo producto.</p>
+    </div>
+    <div class="screen-stack">
+      <div class="browser admin">
+        <img src="./assets/admin-login.png" alt="Acceso de administración" />
+      </div>
+      <span class="screen-label label-admin">Organización</span>
+      <div class="browser socios">
+        <img src="./assets/socios-login.png" alt="Acceso de socios" />
+      </div>
+      <span class="screen-label label-socios">Socios · Votación</span>
+    </div>
+    <div class="stack">
+      <span>Next.js</span>
+      <span>TypeScript</span>
+      <span>Supabase</span>
+      <span>PostgreSQL</span>
+      <span>Responsive</span>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="6">
+    <img class="closing-photo" src="../../public/ganadoresII.jpeg" alt="Ganadores de los Premios AMAE" />
+    <div class="closing-wash"></div>
+    <div class="grain"></div>
+    <div class="rule"></div>
+    <div class="meta">
+      <span class="project">II PREMIOS <b>AMAE</b></span>
+      <span>06 / 06</span>
+    </div>
+    <div class="closing-copy">
+      <p class="kicker">El resultado</p>
+      <h2>Digitalizar el proceso para dar visibilidad al <span class="accent">montaje.</span></h2>
+      <p class="lead">Producto, UX y desarrollo full-stack al servicio de una iniciativa cultural.</p>
+    </div>
+    <div class="closing-cta">
+      <strong>premiosamae.com ↗</strong>
+      <span>Diseño y desarrollo · WEARECAPA</span>
+    </div>
+    <div class="footer-line">
+      <span><strong>Del proceso al producto</strong></span>
+      <span>wearecapa.es</span>
+    </div>
+  </section>
+
+  <script>
+    const requested = new URLSearchParams(window.location.search).get("slide") || "1";
+    document.querySelector(`[data-slide="${requested}"]`)?.classList.add("active");
+  </script>
+</body>
+</html>
