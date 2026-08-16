@@ -2,16 +2,14 @@
   --accent: #c7ef47;
   --case-accent: #c7ef47;
   --case-paper: #f3f0eb;
-  --case-ink: #05090c;
+  --case-ink: #050505;
   --case-line: rgba(255, 255, 255, 0.13);
-  background: var(--case-ink);
+  background: var(--bg);
 }
 
 .page {
   overflow: hidden;
-  background:
-    radial-gradient(circle at 82% 5%, rgba(199, 239, 71, 0.07), transparent 24%),
-    var(--case-ink);
+  background: var(--bg);
 }
 
 .progress {
@@ -33,7 +31,7 @@
 }
 
 .nav {
-  background: rgba(5, 9, 12, 0.9);
+  background: rgba(5, 5, 5, 0.9);
 }
 
 .hero {
@@ -358,9 +356,7 @@
 }
 
 .architectureSection {
-  background:
-    radial-gradient(circle at 84% 40%, rgba(199, 239, 71, 0.065), transparent 28%),
-    #080b0e;
+  background: var(--bg);
 }
 
 .sectionHeading,
@@ -527,7 +523,7 @@
 }
 
 .experienceSection {
-  background: #070a0d;
+  background: var(--bg);
 }
 
 .homeVisual {
@@ -611,9 +607,7 @@
   padding-top: var(--section-space);
   padding-bottom: var(--section-space);
   border-top: 1px solid var(--line);
-  background:
-    radial-gradient(circle at 75% 54%, rgba(199, 239, 71, 0.075), transparent 28%),
-    #05080a;
+  background: var(--bg);
 }
 
 .privateLayout {
@@ -720,7 +714,7 @@
 }
 
 .narrativeSection {
-  background: #080b0e;
+  background: var(--bg);
 }
 
 .narrativeIntro .sectionLabel {
@@ -825,9 +819,7 @@
   padding-top: var(--section-space);
   padding-bottom: var(--section-space);
   border-top: 1px solid var(--line);
-  background:
-    radial-gradient(circle at 21% 42%, rgba(199, 239, 71, 0.075), transparent 26%),
-    #070a0c;
+  background: var(--bg);
 }
 
 .resultLayout {
