@@ -172,7 +172,7 @@ export default function Home() {
         <HeroLivingField />
 
         <div className="hero-meta">
-          <p>Estudio independiente de producto digital</p>
+          <p>Equipo de producto digital</p>
           <p>De estrategia a producto en producción</p>
         </div>
 
@@ -197,7 +197,7 @@ export default function Home() {
         <div className="hero-bottom">
           <div className="hero-intro">
             <p className="lead">
-              Construyo productos digitales que resuelven problemas reales de
+              Construimos productos digitales que resuelven problemas reales de
               negocio. Estrategia, diseño y desarrollo con una relación
               directa y cercana.
             </p>
@@ -216,12 +216,12 @@ export default function Home() {
                 gaEvent="cta_click"
                 gaParams={{ location: "hero" }}
               >
-                Cuéntame tu proyecto <span aria-hidden="true">↗</span>
+                Cuéntanos tu proyecto <span aria-hidden="true">↗</span>
               </MagneticButton>
             </div>
           </div>
 
-          <dl className="hero-principles" aria-label="Mi forma de trabajar">
+          <dl className="hero-principles" aria-label="Nuestra forma de trabajar">
             {heroPrinciples.map((item, index) => (
               <div key={item.value}>
                 <span data-count={index + 1} data-count-pad="2">
@@ -380,7 +380,7 @@ export default function Home() {
           </div>
           <h2>La tecnología al servicio del problema.</h2>
           <p>
-            Primero entiendo el contexto. Después defino una propuesta
+            Primero entendemos el contexto. Después definimos una propuesta
             proporcionada al objetivo, al equipo y al momento del negocio.
           </p>
         </div>
@@ -417,7 +417,7 @@ export default function Home() {
           </div>
           <h2>Stack moderno. Criterio primero.</h2>
           <p>
-            Elijo la tecnología por su capacidad para resolver, escalar y
+            Elegimos la tecnología por su capacidad para resolver, escalar y
             mantenerse; no por seguir una tendencia.
           </p>
         </div>
@@ -449,7 +449,7 @@ export default function Home() {
             <p className="section-index">04 / Empecemos</p>
             <h2>Hablemos de tu próximo proyecto.</h2>
             <p>
-              Cuéntame qué quieres resolver. Te responderé con una lectura
+              Cuéntanos qué quieres resolver. Te responderemos con una lectura
               honesta del proyecto y un siguiente paso claro.
             </p>
 
@@ -472,7 +472,7 @@ export default function Home() {
                 gaParams={{ location: "footer" }}
               >
                 <span>WhatsApp</span>
-                <strong>Escríbeme ahora</strong>
+                <strong>Escríbenos ahora</strong>
                 <i aria-hidden="true">↗</i>
               </TrackedLink>
             </div>

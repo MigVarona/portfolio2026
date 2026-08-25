@@ -93,7 +93,7 @@ export function ContactForm() {
           Recibido{userName ? `, ${userName}` : ""}.
         </h3>
         <p className="form-success-body">
-          Revisaré el contexto y te responderé con una propuesta clara para
+          Revisaremos el contexto y te responderemos con una propuesta clara para
           decidir el siguiente paso.
         </p>
         <a href="mailto:hola@wearecapa.es" className="form-success-email">

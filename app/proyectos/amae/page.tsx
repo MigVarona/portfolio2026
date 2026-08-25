@@ -556,7 +556,7 @@ export default function AmaeCaseStudyPage() {
                   gaEvent="cta_click"
                   gaParams={{ location: "amae_case_footer" }}
                 >
-                  Cuéntame tu proyecto <span aria-hidden="true">↗</span>
+                  Cuéntanos tu proyecto <span aria-hidden="true">↗</span>
                 </MagneticButton>
                 <Link className={styles.backLink} href="/#work">
                   Volver a proyectos <span aria-hidden="true">←</span>

@@ -37,7 +37,7 @@ const productLayers = [
 export const metadata: Metadata = {
   title: "RENEW — Caso de estudio | WEARECAPA",
   description:
-    "Caso de estudio de RENEW: una plataforma editorial de salud y longevidad construida por Miguel Varona desde la estrategia de producto hasta producción.",
+    "Caso de estudio de RENEW: una plataforma editorial de salud y longevidad construida por WEARECAPA desde la estrategia de producto hasta producción.",
   alternates: {
     canonical: "/proyectos/renew",
   },
@@ -134,8 +134,8 @@ export default function RenewCaseStudyPage() {
 
             <dl className={styles.heroMeta} data-case-meta>
               <div>
-                <dt>Responsable</dt>
-                <dd>Miguel Varona</dd>
+                <dt>Equipo</dt>
+                <dd>WEARECAPA</dd>
               </div>
               <div>
                 <dt>Rol</dt>
@@ -344,7 +344,7 @@ export default function RenewCaseStudyPage() {
                   <p className={styles.detailIndex}>Dirección editorial</p>
                   <h2>RENEW también vive fuera de la web.</h2>
                   <p>
-                    Diseñé un sistema de publicaciones que extiende el universo
+                    Diseñamos un sistema de publicaciones que extiende el universo
                     editorial de RENEW a redes sociales mediante piezas
                     reconocibles, claras y con identidad propia.
                   </p>
@@ -473,7 +473,7 @@ export default function RenewCaseStudyPage() {
                 gaEvent="cta_click"
                 gaParams={{ location: "renew_case_footer" }}
               >
-                Cuéntame tu proyecto <span aria-hidden="true">↗</span>
+                  Cuéntanos tu proyecto <span aria-hidden="true">↗</span>
               </MagneticButton>
               <Link className={styles.backLink} href="/#work">
                 Volver a proyectos <span aria-hidden="true">←</span>
