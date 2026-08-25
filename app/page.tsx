@@ -48,8 +48,8 @@ const projects = [
     stack: "Next.js 15 · MongoDB · TypeScript · shadcn/ui · Tailwind",
     tags: ["Editorial", "Contenido", "Escalable"],
     image: "/images/renew-habits/renew4.png",
-    caseStudy: "/proyectos/renew",
     links: [{ label: "renew-habits.com", href: "https://www.renew-habits.com/" }],
+    caseStudy: "/proyectos/renew",
   },
   {
     number: "04",
@@ -62,8 +62,8 @@ const projects = [
     stack: "Next.js · Supabase · TypeScript",
     tags: ["Institucional", "Votaciones", "Admin"],
     image: "/images/amae/amae-card.png",
-    caseStudy: "/proyectos/amae",
     links: [{ label: "premiosamae.com", href: "https://www.premiosamae.com" }],
+    caseStudy: "/proyectos/amae",
   },
   {
     number: "05",
@@ -263,7 +263,6 @@ export default function Home() {
             const primaryLink = project.links[0];
             const caseStudyHref =
               "caseStudy" in project ? project.caseStudy : undefined;
-            const visualHref = caseStudyHref ?? primaryLink.href;
 
             return (
               <article
@@ -298,15 +297,6 @@ export default function Home() {
                     <div className="project-meta">
                       <p>{project.stack}</p>
                       <div className="project-links">
-                        {caseStudyHref ? (
-                          <TrackedLink
-                            href={caseStudyHref}
-                            gaEvent="case_study_click"
-                            gaParams={{ project: project.name }}
-                          >
-                            Ver caso <span aria-hidden="true">→</span>
-                          </TrackedLink>
-                        ) : null}
                         {project.links.map((link) => (
                           <TrackedLink
                             href={link.href}
@@ -319,6 +309,15 @@ export default function Home() {
                             {link.label} <span aria-hidden="true">↗</span>
                           </TrackedLink>
                         ))}
+                        {caseStudyHref ? (
+                          <TrackedLink
+                            href={caseStudyHref}
+                            gaEvent="case_study_click"
+                            gaParams={{ project: project.name }}
+                          >
+                            Ver caso <span aria-hidden="true">→</span>
+                          </TrackedLink>
+                        ) : null}
                       </div>
                     </div>
                   </div>
@@ -333,25 +332,15 @@ export default function Home() {
                       aria-hidden="true"
                     />
                     <TrackedLink
-                      href={visualHref}
+                      href={primaryLink.href}
                       className="project-visual"
-                      target={caseStudyHref ? undefined : "_blank"}
-                      rel={caseStudyHref ? undefined : "noreferrer"}
-                      aria-label={
-                        caseStudyHref
-                          ? `Ver el caso de estudio de ${project.name}`
-                          : `Visitar ${project.name}; se abre en una pestaña nueva`
-                      }
-                      gaEvent={
-                        caseStudyHref
-                          ? "case_study_click"
-                          : "project_image_click"
-                      }
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Visitar ${project.name}; se abre en una pestaña nueva`}
+                      gaEvent="project_image_click"
                       gaParams={{
                         project: project.name,
-                        label: caseStudyHref
-                          ? "case_study"
-                          : primaryLink.label,
+                        label: primaryLink.label,
                       }}
                     >
                       <span className="project-image-motion">
@@ -367,8 +356,7 @@ export default function Home() {
                       </span>
                       <span className="project-interface-grid" aria-hidden="true" />
                       <span className="project-visual-link" aria-hidden="true">
-                        {caseStudyHref ? "Ver caso" : "Ver proyecto"}{" "}
-                        <strong>{caseStudyHref ? "→" : "↗"}</strong>
+                        Ver proyecto <strong>↗</strong>
                       </span>
                     </TrackedLink>
                   </div>
