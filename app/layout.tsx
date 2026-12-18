@@ -22,6 +22,9 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.wearecapa.es"),
+  alternates: {
+    canonical: "/",
+  },
   title: "WEARECAPA | Desarrollo web, apps, SaaS y producto digital",
   description:
     "Consultoría de producto digital. Diseño y desarrollo webs, apps, SaaS, dashboards a medida e integraciones con IA para empresas que necesitan producto real, no solo una web bonita.",
@@ -39,6 +42,16 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "WEARECAPA",
+  url: "https://www.wearecapa.es",
+  email: "hola@wearecapa.es",
+  telephone: "+34652592293",
+  sameAs: ["https://es.linkedin.com/company/wearecapa-es"],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -46,6 +59,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={inter.variable}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
+      </head>
       <body>{children}</body>
       <GoogleAnalytics gaId="G-WV9NX470NX" />
     </html>

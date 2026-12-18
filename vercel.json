@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "miguelvarona.online" }],
+      "destination": "https://www.wearecapa.es/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.miguelvarona.online" }],
+      "destination": "https://www.wearecapa.es/:path*",
+      "permanent": true
+    }
+  ]
+}
